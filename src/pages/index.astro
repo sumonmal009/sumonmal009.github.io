@@ -40,32 +40,38 @@ const base = import.meta.env.BASE_URL;
   <!-- ═══════════════════════════════════════════════════════════════════════
        HERO SECTION
   ═══════════════════════════════════════════════════════════════════════ -->
-  <section class="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
+  <section class="relative overflow-hidden pb-20 md:pb-28">
+
+    <!-- ── Full-width logo banner ────────────────────────────────────── -->
+    <div class="w-full relative">
+      <!-- The logo image at full section width -->
+      <img
+        src={asset('/images/logo.webp')}
+        alt="Pro+ Developers Lab — Trusted Apps, 100% Privacy"
+        width="1100"
+        height="766"
+        loading="eager"
+        class="w-full h-auto block"
+        style="max-height: 520px; object-fit: cover; object-position: center 20%;"
+      />
+      <!-- Gradient fade into page background at the bottom -->
+      <div class="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
+           style="background: linear-gradient(to bottom, transparent, var(--bg-page));">
+      </div>
+      <!-- Subtle left/right edge fade -->
+      <div class="absolute inset-y-0 left-0 w-16 pointer-events-none hidden md:block"
+           style="background: linear-gradient(to right, var(--bg-page), transparent);"></div>
+      <div class="absolute inset-y-0 right-0 w-16 pointer-events-none hidden md:block"
+           style="background: linear-gradient(to left, var(--bg-page), transparent);"></div>
+    </div>
 
     <!-- Background glow blobs -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-      <div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-blue/10 rounded-full blur-3xl"></div>
       <div class="absolute top-1/2 right-0 w-80 h-80 bg-brand-purple/10 rounded-full blur-3xl"></div>
     </div>
 
-    <div class="section-container relative">
+    <div class="section-container relative -mt-6">
       <div class="max-w-3xl mx-auto text-center">
-
-        <!-- Hero logo -->
-        <div class="flex justify-center mb-8">
-          <div class="rounded-3xl overflow-hidden inline-block
-                      shadow-[0_8px_60px_rgba(10,14,42,0.7)]
-                      ring-1 ring-[#C9922A]/25">
-            <img
-              src={asset('/images/logo.webp')}
-              alt="Pro+ Developers Lab — Trusted Apps, 100% Privacy"
-              width="440"
-              height="306"
-              loading="eager"
-              class="h-44 sm:h-52 md:h-56 w-auto block"
-            />
-          </div>
-        </div>
 
         <!-- Eyebrow label -->
         <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
