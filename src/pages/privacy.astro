@@ -1,0 +1,152 @@
+---
+import { getCollection } from 'astro:content';
+import ComplianceLayout from '@layouts/ComplianceLayout.astro';
+import PrivacyBadge from '@components/PrivacyBadge.astro';
+import siteConfig from '@data/siteConfig.json';
+import { asset, pageUrl } from '@utils/url';
+
+const apps = await getCollection('apps');
+const sorted = [...apps].sort((a, b) => a.data.title.localeCompare(b.data.title));
+
+const base = import.meta.env.BASE_URL;
+const url  = (path: string) => pageUrl(path);
+const today = new Date().toISOString().split('T')[0];
+---
+
+<ComplianceLayout
+  title="Privacy Policy — Pro+ Developers Lab | Trusted Apps | 100% Privacy"
+  description="Master privacy policy and app privacy directory for Pro+ Developers Lab. All apps are listed with direct links to individual privacy policies."
+  pageType="global-privacy"
+  lastUpdated={today}
+>
+
+  <h2>Overview</h2>
+  <p>
+    This document is the master privacy policy and app directory for
+    <strong>Pro+ Developers Lab | Trusted Apps | 100% Privacy</strong>, the developer account
+    under which all applications listed on this site are published on Google Play.
+  </p>
+  <p>
+    Our guiding principle is <em>privacy by design</em>: every application we build defaults to
+    collecting the minimum data necessary to function, and we default to storing that data locally
+    on your device rather than on remote servers.
+  </p>
+
+  <h2>Developer Identity & Contact</h2>
+  <ul>
+    <li><strong>Official Google Play Developer Name:</strong> Pro+ Developers Lab | Trusted Apps | 100% Privacy</li>
+    <li><strong>Privacy contact email:</strong> <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a></li>
+    <li><strong>Support email:</strong> <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a></li>
+    <li><strong>Google Play Developer Page:</strong> <a href={siteConfig.playStoreDeveloperUrl} target="_blank" rel="noopener noreferrer">{siteConfig.playStoreDeveloperUrl}</a></li>
+  </ul>
+
+  <h2>Our Privacy Standards (Applied to All Apps)</h2>
+  <ul>
+    <li>
+      <strong>No data collection by default.</strong> Apps that do not require internet connectivity
+      request no network permission — your data physically cannot be transmitted.
+    </li>
+    <li>
+      <strong>Transparent permission justification.</strong> Every Android permission an app requests
+      is disclosed on its dedicated privacy policy page with a plain-language purpose statement.
+    </li>
+    <li>
+      <strong>No third-party advertising or analytics SDKs</strong> are included unless explicitly
+      stated in the individual app's privacy policy.
+    </li>
+    <li>
+      <strong>Data deletion rights.</strong> Apps with user accounts provide both in-app deletion
+      and a web-based deletion request process within the timeframes stated in each app's policy.
+    </li>
+    <li>
+      <strong>Play Data Safety form alignment.</strong> Each app's privacy policy is generated from
+      the same source-of-truth that populates the Google Play Data Safety form, ensuring consistency.
+    </li>
+  </ul>
+
+  <h2>Individual App Privacy Policies</h2>
+  <p>
+    Click any app below to view its dedicated, Google Play–compliant privacy policy page.
+    These URLs are suitable for pasting directly into the Google Play Console
+    under <em>App Content → Privacy Policy URL</em>.
+  </p>
+
+  <!-- App directory table -->
+  <div class="not-prose my-6 space-y-3" role="list" aria-label="App privacy policy directory">
+    {sorted.map(app => (
+      <div
+        class="glass-card p-4 flex flex-col sm:flex-row sm:items-center gap-4"
+        role="listitem"
+      >
+        <!-- Icon + name -->
+        <div class="flex items-center gap-3 flex-1 min-w-0">
+          <img
+            src={asset(app.data.icon)}
+            alt={`${app.data.title} icon`}
+            width="40"
+            height="40"
+            loading="lazy"
+            class="w-10 h-10 rounded-xl bg-obsidian-700 flex-shrink-0"
+          />
+          <div class="min-w-0">
+            <p class="text-sm font-semibold text-slate-200 truncate">{app.data.title}</p>
+            <code class="text-xs text-slate-600">{app.data.packageName}</code>
+          </div>
+        </div>
+
+        <!-- Privacy tier -->
+        <div class="flex-shrink-0">
+          <PrivacyBadge tier={app.data.privacyTier} />
+        </div>
+
+        <!-- Links -->
+        <div class="flex gap-2 flex-shrink-0 flex-wrap">
+          <a
+            href={url(`apps/${app.id}/privacy`)}
+            class="text-xs font-semibold text-brand-blue hover:underline
+                   bg-brand-blue/10 border border-brand-blue/20 px-3 py-1.5 rounded-lg
+                   transition-colors hover:bg-brand-blue/20"
+          >
+            Privacy Policy
+          </a>
+          {app.data.hasUserAccounts && (
+            <a
+              href={url(`apps/${app.id}/delete-account`)}
+              class="text-xs font-semibold text-slate-500 hover:text-slate-300
+                     bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-lg
+                     transition-colors hover:bg-white/[0.08]"
+            >
+              Delete Account
+            </a>
+          )}
+          <a
+            href={url(`apps/${app.id}/terms`)}
+            class="text-xs font-semibold text-slate-500 hover:text-slate-300
+                   bg-white/[0.04] border border-white/[0.08] px-3 py-1.5 rounded-lg
+                   transition-colors hover:bg-white/[0.08]"
+          >
+            Terms
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+
+  <h2>Changes to This Policy</h2>
+  <p>
+    We may update this master policy or individual app policies as our app catalogue grows or as
+    legal requirements change. The "Last Updated" date at the top of each policy page reflects
+    the most recent revision. We will notify users of material changes via the app's Play Store
+    "What's New" section.
+  </p>
+
+  <h2>Contact Us</h2>
+  <p>
+    For any privacy-related questions, data requests, or concerns, contact us at:
+    <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+  </p>
+  <p>
+    For general support: <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>
+  </p>
+
+</ComplianceLayout>

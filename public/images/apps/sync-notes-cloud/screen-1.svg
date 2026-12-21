@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640">
+  <rect width="360" height="640" fill="#061822"/>
+  <rect x="0" y="0" width="360" height="56" fill="#07202E"/>
+  <text x="20" y="37" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#E0F4FF">Sync Notes Cloud</text>
+  <circle cx="336" cy="28" r="6" fill="#10B981"/>
+  <text x="20" y="85" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="rgba(255,255,255,0.4)" letter-spacing="1">ALL NOTES — 24</text>
+  <rect x="16" y="96" width="328" height="72" rx="10" fill="#0A2535"/>
+  <text x="36" y="118" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#E0F4FF">Q4 Product Roadmap</text>
+  <text x="36" y="138" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Updated 2 hours ago · Synced ✓</text>
+  <text x="36" y="156" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.35)">Feature prioritization and sprint planning for...</text>
+  <rect x="16" y="180" width="328" height="72" rx="10" fill="#0A2535"/>
+  <text x="36" y="202" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#E0F4FF">Personal Journal — December</text>
+  <text x="36" y="222" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Updated yesterday · 🔒 End-to-end encrypted</text>
+  <text x="36" y="240" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.35)">Today I decided to focus on deep work...</text>
+  <rect x="16" y="264" width="328" height="72" rx="10" fill="#0A2535"/>
+  <text x="36" y="286" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#E0F4FF">Recipe Collection</text>
+  <text x="36" y="306" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Updated 3 days ago · Synced ✓</text>
+  <text x="36" y="324" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.35)">Italian: Pasta al limone, Risotto...</text>
+  <rect x="16" y="348" width="328" height="52" rx="10" fill="#0A2535" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4"/>
+  <text x="180" y="378" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#38BDF8">+ New Note</text>
+  <rect x="0" y="600" width="360" height="40" fill="#07202E"/>
+  <text x="180" y="626" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="rgba(255,255,255,0.3)">🔒 XChaCha20-Poly1305 • Zero-Knowledge</text>
+</svg>

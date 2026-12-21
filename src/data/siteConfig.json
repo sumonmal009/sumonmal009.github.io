@@ -1,0 +1,21 @@
+{
+  "developerName": "Pro+ Developers Lab | Trusted Apps | 100% Privacy",
+  "brandTitle": "Pro+ Developers Lab",
+  "brandTagline": "Trusted Apps • 100% Privacy • Zero-Bloat Engineering",
+  "contactEmail": "privacy@propluslab.dev",
+  "supportEmail": "support@propluslab.dev",
+  "playStoreDeveloperUrl": "https://play.google.com/store/apps/developer?id=Pro%2B+Developers+Lab",
+  "formEndpoint": "https://formspree.io/f/REPLACE_WITH_YOUR_FORMSPREE_ID",
+  "formFallbackMailto": "mailto:support@propluslab.dev?subject=Support%20Request",
+  "socialLinks": {
+    "github": "https://github.com/sumonmal009",
+    "twitter": "",
+    "linkedin": ""
+  },
+  "seo": {
+    "defaultTitle": "Pro+ Developers Lab — Trusted Android Apps, 100% Privacy",
+    "titleTemplate": "%s — Pro+ Developers Lab",
+    "defaultDescription": "Official portfolio and compliance hub for Pro+ Developers Lab. Privacy-first Android applications with zero data collection and transparent permissions.",
+    "ogImage": "/images/og-default.png"
+  }
+}

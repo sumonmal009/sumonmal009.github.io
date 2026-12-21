@@ -1,0 +1,243 @@
+---
+import { getCollection } from 'astro:content';
+import ComplianceLayout from '@layouts/ComplianceLayout.astro';
+import siteConfig from '@data/siteConfig.json';
+import { pageUrl } from '@utils/url';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map(entry => ({
+    params: { slug: entry.id },
+    props:  { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { slug }  = Astro.params;
+const app       = entry.data;
+
+const deleteUrl = pageUrl(`apps/${slug}/delete-account`);
+const termsUrl  = pageUrl(`apps/${slug}/terms`);
+---
+
+<ComplianceLayout
+  title={`Privacy Policy — ${app.title}`}
+  description={`Privacy policy for ${app.title} (${app.packageName}) published by Pro+ Developers Lab | Trusted Apps | 100% Privacy.`}
+  pageType="privacy"
+  appName={app.title}
+  packageName={app.packageName}
+  lastUpdated={app.lastUpdated}
+>
+
+  <!-- SECTION 1 — Identification -->
+  <h2>1. Application Identity</h2>
+  <table>
+    <tbody>
+      <tr><td><strong>App Name</strong></td><td>{app.title}</td></tr>
+      <tr><td><strong>Package ID</strong></td><td><code>{app.packageName}</code></td></tr>
+      <tr><td><strong>Developer / Data Controller</strong></td><td>Pro+ Developers Lab | Trusted Apps | 100% Privacy</td></tr>
+      <tr><td><strong>Privacy Contact</strong></td><td><a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a></td></tr>
+      <tr><td><strong>Current Version</strong></td><td>{app.version}</td></tr>
+      <tr><td><strong>Last Updated</strong></td><td>{app.lastUpdated}</td></tr>
+      <tr><td><strong>Privacy Tier</strong></td><td>{app.privacyTier}</td></tr>
+    </tbody>
+  </table>
+
+  <!-- SECTION 2 — Data Collected -->
+  <h2>2. Data Accessed, Collected, and Used</h2>
+  {app.privacyTier === '100% Offline / Zero Data' ? (
+    <p>
+      <strong>{app.title} collects no data whatsoever.</strong> The application operates entirely within
+      its own sandboxed on-device storage. No data is transmitted to any server, cloud service,
+      or third party. The developer has no technical ability to access any information you enter
+      into the app.
+    </p>
+  ) : (
+    <p>The following data categories are accessed or collected by this application:</p>
+  )}
+  <ul>
+    {app.dataCollected.map(d => <li>{d}</li>)}
+  </ul>
+
+  {app.privacyTier === 'Cloud Sync' && (
+    <>
+      <h3>How Your Data is Used</h3>
+      <ul>
+        <li><strong>Account Email:</strong> Used solely for authentication and account recovery. Never sold, shared, or used for marketing.</li>
+        <li><strong>Encrypted Content:</strong> Stored as ciphertext on our servers for the purpose of synchronizing your data across your devices. We cannot decrypt this content.</li>
+        <li><strong>Sync Metadata:</strong> Version vectors and timestamps used to resolve sync conflicts. This metadata is not human-readable personally identifiable information.</li>
+      </ul>
+    </>
+  )}
+
+  <!-- SECTION 3 — Data NOT Collected -->
+  <h2>3. Data We Do NOT Collect</h2>
+  <ul>
+    <li>No advertising or marketing data</li>
+    <li>No behavioral analytics or usage tracking</li>
+    <li>No location data</li>
+    <li>No contacts, call logs, or SMS</li>
+    <li>No device identifiers (IMEI, advertising ID)</li>
+    <li>No crash reports or diagnostic telemetry (unless explicitly disclosed above)</li>
+  </ul>
+
+  <!-- SECTION 4 — Third-Party SDKs -->
+  <h2>4. Third-Party SDKs & Services</h2>
+  {app.thirdPartySdks.length === 1 && app.thirdPartySdks[0] === 'None' ? (
+    <p>
+      <strong>{app.title} contains zero third-party advertising, analytics, or tracking SDKs.</strong>
+      No data is shared with any external service. The application binary contains only
+      first-party Pro+ Developers Lab code and standard Android platform libraries.
+    </p>
+  ) : (
+    <ul>
+      {app.thirdPartySdks.map(sdk => <li>{sdk}</li>)}
+    </ul>
+  )}
+
+  <!-- SECTION 5 — Android Permissions -->
+  <h2>5. Android Manifest Permissions</h2>
+  {app.permissions.length === 0 ? (
+    <p>
+      <strong>{app.title} requests no dangerous or special Android permissions.</strong>
+      The app does not access your camera, microphone, contacts, location, files,
+      or any other sensitive system resource. It operates in its own sandboxed storage.
+    </p>
+  ) : (
+    <>
+      <p>The following permissions are declared in the Android Manifest:</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Permission</th>
+            <th>Purpose</th>
+            <th>Optional?</th>
+          </tr>
+        </thead>
+        <tbody>
+          {app.permissions.map(p => (
+            <tr>
+              <td><code>{p.name}</code></td>
+              <td>{p.purpose}</td>
+              <td>{p.isOptional ? 'Yes — app works without it' : 'Required for core functionality'}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  )}
+
+  <!-- SECTION 6 — User Accounts -->
+  <h2>6. User Accounts</h2>
+  {app.hasUserAccounts ? (
+    <>
+      <p>
+        {app.title} requires user account registration to enable cloud synchronization features.
+        Account creation is voluntary. The offline features of the app do not require an account.
+      </p>
+      <h3>Account Deletion</h3>
+      <p>
+        You may delete your account and all associated data at any time. This can be done:
+      </p>
+      <ul>
+        <li><strong>In-app:</strong> Settings → Account → Delete Account & All Data</li>
+        <li><strong>Web form:</strong> <a href={deleteUrl}>Account & Data Deletion page</a></li>
+        <li><strong>By email:</strong> <a href={`mailto:${siteConfig.contactEmail}?subject=Account%20Deletion%20Request%20—%20${app.packageName}`}>{siteConfig.contactEmail}</a></li>
+      </ul>
+      <p>All data is permanently purged within <strong>7 business days</strong> of a confirmed deletion request.</p>
+    </>
+  ) : (
+    <p>
+      <strong>{app.title} does not require or support user accounts.</strong>
+      No personal data is stored on the developer's servers. All app data exists
+      solely on your device in the app's sandboxed storage. To remove all data,
+      uninstall the app or use Android Settings → Apps → {app.title} → Storage → "Clear Data".
+    </p>
+  )}
+
+  <!-- SECTION 7 — Data Retention -->
+  <h2>7. Data Retention & Security</h2>
+  {app.privacyTier === '100% Offline / Zero Data' ? (
+    <p>
+      No data retention policy applies — the developer stores no data.
+      All content remains on your device under your full control.
+      Uninstalling the application removes all app data from your device.
+    </p>
+  ) : app.privacyTier === 'Local-First' ? (
+    <p>
+      Data is stored locally on your device and is not retained by the developer.
+      Local data is retained until you clear app storage or uninstall the app.
+    </p>
+  ) : (
+    <p>
+      Encrypted user content is retained on our servers for as long as the account exists.
+      Upon account deletion, all encrypted content, metadata, and account credentials are
+      permanently deleted within <strong>7 business days</strong>.
+      Anonymized operational logs may be retained for up to 30 days for security purposes.
+      No content that can identify an individual is retained after account deletion.
+    </p>
+  )}
+
+  <h3>Security Measures</h3>
+  <ul>
+    <li>Local data is protected by Android's application sandbox</li>
+    {app.privacyTier !== '100% Offline / Zero Data' && (
+      <li>Transmitted data is protected by TLS 1.3 in transit</li>
+    )}
+    {app.privacyTier === 'Cloud Sync' && (
+      <li>Cloud-synced data is end-to-end encrypted before leaving your device</li>
+    )}
+    <li>No encryption keys are stored on the developer's servers</li>
+  </ul>
+
+  <!-- SECTION 8 — Your Rights -->
+  <h2>8. Your Rights (GDPR / CCPA)</h2>
+  <p>
+    Depending on your jurisdiction, you may have the following rights regarding your personal data:
+  </p>
+  <ul>
+    <li><strong>Right to access:</strong> Request a copy of data we hold about you.</li>
+    <li><strong>Right to erasure:</strong> Request deletion of your data (see Section 6 for account deletion process).</li>
+    <li><strong>Right to portability:</strong> Request an export of your data in a machine-readable format.</li>
+    <li><strong>Right to object:</strong> Object to any data processing we perform.</li>
+  </ul>
+  <p>
+    To exercise any of these rights, contact us at{' '}
+    <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>.
+    We respond within <strong>30 days</strong>.
+  </p>
+
+  <!-- SECTION 9 — Children's Privacy -->
+  <h2>9. Children's Privacy</h2>
+  <p>
+    Our applications are not directed at children under 13 years of age (or the applicable
+    age of digital consent in your jurisdiction). We do not knowingly collect personal data
+    from children. If you believe a child has provided us with personal information, contact us at
+    <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a> and we will
+    promptly delete it.
+  </p>
+
+  <!-- SECTION 10 — Changes -->
+  <h2>10. Changes to This Privacy Policy</h2>
+  <p>
+    We may update this policy to reflect changes in the app's features or applicable laws.
+    The "Last Updated" date at the top of this page will be revised accordingly.
+    For significant changes, we will add a note to the app's Play Store "What's New" section.
+    Continued use of the app after a policy update constitutes acceptance of the revised policy.
+  </p>
+
+  <!-- SECTION 11 — Contact -->
+  <h2>11. Contact & Complaints</h2>
+  <p>
+    For privacy inquiries, data requests, or complaints: <a href={`mailto:${siteConfig.contactEmail}`}>{siteConfig.contactEmail}</a>
+  </p>
+  <p>
+    For general support: <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>
+  </p>
+  <p>
+    Related legal documents for {app.title}:
+    <a href={termsUrl}>Terms of Service</a> ·
+    {app.hasUserAccounts && <a href={deleteUrl}>Account & Data Deletion</a>}
+  </p>
+
+</ComplianceLayout>

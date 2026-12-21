@@ -1,0 +1,112 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import siteConfig from '@data/siteConfig.json';
+import { asset } from '@utils/url';
+
+const apps = await getCollection('apps');
+const betaApps = apps.filter(a => a.data.status === 'beta' || a.data.status === 'coming-soon');
+---
+
+<BaseLayout
+  title="Beta Testers — Pro+ Developers Lab"
+  description="Join the closed beta testing program for upcoming apps from Pro+ Developers Lab. Get early access and help shape the future of privacy-first Android apps."
+>
+  <div class="section-container py-16 md:py-20">
+
+    <!-- Hero -->
+    <div class="max-w-2xl mb-16">
+      <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
+                  bg-brand-amber/10 border border-brand-amber/20 mb-5
+                  text-xs font-semibold text-amber-400 tracking-wide">
+        <span class="w-1.5 h-1.5 bg-brand-amber rounded-full animate-pulse-soft"></span>
+        Closed Beta Testing
+      </div>
+      <h1 class="text-3xl sm:text-4xl font-bold text-white mb-5">
+        Help Build the Next<br/><span class="text-gradient">Privacy-First App</span>
+      </h1>
+      <p class="text-slate-400 leading-relaxed mb-6">
+        As a closed beta tester, you get early access to upcoming apps before they launch on Google Play.
+        Your feedback directly shapes the final product — and you'll be listed in the acknowledgments.
+      </p>
+      <div class="flex flex-wrap gap-3">
+        <a href={siteConfig.playStoreDeveloperUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-sm">
+          Join via Google Play ↗
+        </a>
+        <a href={`mailto:${siteConfig.supportEmail}?subject=Beta%20Tester%20Application`} class="btn-secondary text-sm">
+          Email to Apply
+        </a>
+      </div>
+    </div>
+
+    <!-- What beta testers get -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-16">
+      {[
+        {
+          emoji: '🔑',
+          title: 'Early Access',
+          body: 'Install and test apps weeks before the public launch. Be among the first to explore new features.',
+        },
+        {
+          emoji: '📣',
+          title: 'Direct Feedback Channel',
+          body: 'Report bugs, suggest UX improvements, and vote on features via a dedicated beta testers channel.',
+        },
+        {
+          emoji: '🏆',
+          title: 'Acknowledgment',
+          body: 'Active testers are credited in the app\'s release notes and the Play Store "What\'s New" section.',
+        },
+      ].map(item => (
+        <div class="glass-card p-5 flex flex-col gap-3">
+          <span class="text-3xl">{item.emoji}</span>
+          <h3 class="font-semibold text-slate-200">{item.title}</h3>
+          <p class="text-sm text-slate-500 leading-relaxed">{item.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Apps in beta/coming soon -->
+    {betaApps.length > 0 ? (
+      <div>
+        <h2 class="text-xl font-bold text-white mb-6">Apps Currently in Testing</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {betaApps.map(app => (
+            <div class="glass-card p-5 flex items-start gap-4">
+              <img
+                src={asset(app.data.icon)}
+                alt={`${app.data.title} icon`}
+                width="48"
+                height="48"
+                loading="lazy"
+                class="w-12 h-12 rounded-xl flex-shrink-0 bg-obsidian-700"
+              />
+              <div>
+                <div class="flex items-center gap-2 mb-1">
+                  <span class={app.data.status === 'beta' ? 'status-beta' : 'status-coming-soon'}>
+                    {app.data.status === 'beta' ? 'Beta' : 'Coming Soon'}
+                  </span>
+                </div>
+                <h3 class="text-sm font-semibold text-slate-200">{app.data.title}</h3>
+                <p class="text-xs text-slate-500 mt-1 line-clamp-2">{app.data.tagline}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    ) : (
+      <div class="glass-card p-10 text-center max-w-lg mx-auto">
+        <span class="text-5xl block mb-4">🚀</span>
+        <h2 class="text-lg font-semibold text-slate-200 mb-2">All Apps are Live!</h2>
+        <p class="text-sm text-slate-500 mb-5">
+          No apps are currently in closed beta. Follow our developer page on Google Play
+          to be notified when new apps enter testing.
+        </p>
+        <a href={siteConfig.playStoreDeveloperUrl} target="_blank" rel="noopener noreferrer" class="btn-primary text-sm">
+          Follow on Google Play ↗
+        </a>
+      </div>
+    )}
+
+  </div>
+</BaseLayout>

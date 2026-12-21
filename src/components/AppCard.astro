@@ -1,0 +1,121 @@
+---
+import PrivacyBadge from './PrivacyBadge.astro';
+import { asset, pageUrl } from '@utils/url';
+
+interface Props {
+  id:          string;   // entry.id (slug)
+  title:       string;
+  tagline:     string;
+  icon:        string;
+  category:    string;
+  status:      'published' | 'beta' | 'coming-soon';
+  privacyTier: '100% Offline / Zero Data' | 'Local-First' | 'Cloud Sync';
+  playStoreUrl: string;
+  version?:    string;
+}
+
+const {
+  id: slug,
+  title,
+  tagline,
+  icon,
+  category,
+  status,
+  privacyTier,
+  playStoreUrl,
+  version,
+} = Astro.props;
+
+const appUrl = pageUrl(`apps/${slug}`);
+
+const statusConfig = {
+  'published':   { label: 'Live',         cls: 'status-published' },
+  'beta':        { label: 'Beta',          cls: 'status-beta'      },
+  'coming-soon': { label: 'Coming Soon',   cls: 'status-coming-soon'},
+} as const;
+
+const { label: statusLabel, cls: statusCls } = statusConfig[status];
+---
+
+<article
+  class="group relative glass-card p-5 flex flex-col gap-4
+         hover:shadow-card-hover hover:border-brand-blue/20
+         transition-all duration-300 hover:-translate-y-0.5"
+  aria-label={`${title} — ${category} app`}
+>
+  <!-- Header: icon + meta -->
+  <div class="flex items-start gap-3.5">
+    <a
+      href={appUrl}
+      class="flex-shrink-0 w-14 h-14 rounded-2xl overflow-hidden
+             bg-obsidian-700 border border-white/[0.08]
+             transition-transform group-hover:scale-105"
+      tabindex="-1"
+      aria-hidden="true"
+    >
+      <img
+        src={asset(icon)}
+        alt={`${title} icon`}
+        width="56"
+        height="56"
+        loading="lazy"
+        class="w-full h-full object-cover"
+      />
+    </a>
+
+    <div class="flex-1 min-w-0">
+      <div class="flex flex-wrap items-center gap-1.5 mb-1">
+        <span class={statusCls}>{statusLabel}</span>
+        {version && (
+          <span class="text-[10px] font-mono text-slate-600 bg-obsidian-700 px-1.5 py-0.5 rounded">
+            v{version}
+          </span>
+        )}
+      </div>
+      <a href={appUrl} class="block hover:underline underline-offset-2">
+        <h3 class="font-semibold text-slate-100 text-sm leading-tight truncate">{title}</h3>
+      </a>
+      <span class="text-[11px] text-slate-600 uppercase tracking-wider font-semibold">{category}</span>
+    </div>
+  </div>
+
+  <!-- Tagline -->
+  <p class="text-sm text-slate-400 leading-relaxed line-clamp-2 flex-1">
+    {tagline}
+  </p>
+
+  <!-- Privacy badge -->
+  <div>
+    <PrivacyBadge tier={privacyTier} />
+  </div>
+
+  <!-- Action links -->
+  <div class="flex items-center gap-2 pt-2 border-t border-white/[0.05]">
+    <a
+      href={appUrl}
+      class="flex-1 text-center text-xs font-semibold text-brand-blue
+             hover:bg-brand-blue/10 py-1.5 px-2 rounded-lg transition-colors"
+    >
+      Demo & Details
+    </a>
+    <a
+      href={`${appUrl}/privacy`}
+      class="text-xs font-semibold text-slate-500
+             hover:bg-white/[0.05] hover:text-slate-300 py-1.5 px-2 rounded-lg transition-colors"
+    >
+      Privacy
+    </a>
+    {status === 'published' && (
+      <a
+        href={playStoreUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="text-xs font-semibold text-slate-500
+               hover:bg-brand-green/10 hover:text-brand-green py-1.5 px-2 rounded-lg transition-colors"
+        aria-label={`${title} on Google Play (opens in new tab)`}
+      >
+        Play ↗
+      </a>
+    )}
+  </div>
+</article>

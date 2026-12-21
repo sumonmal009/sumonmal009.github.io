@@ -1,0 +1,144 @@
+---
+/**
+ * BaseLayout — wraps every page with head, navbar, footer, and Alpine.js init.
+ * Props:
+ *   title       — page <title> (required)
+ *   description — meta description (optional, falls back to siteConfig default)
+ *   ogImage     — Open Graph image URL (optional)
+ *   noIndex     — set true on pages that should not be indexed
+ */
+import Navbar from '@components/Navbar.astro';
+import Footer from '@components/Footer.astro';
+import siteConfig from '@data/siteConfig.json';
+import { asset } from '@utils/url';
+import '@styles/global.css';
+
+interface Props {
+  title:       string;
+  description?: string;
+  ogImage?:    string;
+  noIndex?:    boolean;
+  bodyClass?:  string;
+}
+
+const {
+  title,
+  description = siteConfig.seo.defaultDescription,
+  ogImage     = siteConfig.seo.ogImage,
+  noIndex     = false,
+  bodyClass   = '',
+} = Astro.props;
+
+const canonicalUrl = Astro.url.href;
+const resolvedOg   = new URL(ogImage, Astro.site).href;
+---
+
+<!DOCTYPE html>
+<html lang="en" class="dark" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ── SEO ──────────────────────────────────────────────────────────── -->
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonicalUrl} />
+  {noIndex && <meta name="robots" content="noindex,nofollow" />}
+
+  <!-- ── Open Graph ───────────────────────────────────────────────────── -->
+  <meta property="og:title"       content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url"         content={canonicalUrl} />
+  <meta property="og:image"       content={resolvedOg} />
+  <meta property="og:type"        content="website" />
+  <meta property="og:site_name"   content={siteConfig.brandTitle} />
+
+  <!-- ── Twitter Card ─────────────────────────────────────────────────── -->
+  <meta name="twitter:card"        content="summary_large_image" />
+  <meta name="twitter:title"       content={title} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image"       content={resolvedOg} />
+
+  <!-- ── Favicons ─────────────────────────────────────────────────────── -->
+  <link rel="icon" type="image/svg+xml" href={asset('/favicon.svg')} />
+
+  <!-- ── Fonts (preconnect first for LCP) ─────────────────────────────── -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- ── Dark mode: prevent FOUC ──────────────────────────────────────── -->
+  <script is:inline>
+    (function () {
+      try {
+        const saved = localStorage.getItem('theme');
+        // Default is 'dark'; only switch to light if explicitly set
+        if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
+</head>
+
+<body class={`min-h-screen antialiased ${bodyClass}`}>
+
+  <!-- Skip-to-content for screen readers -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50
+           focus:bg-brand-blue focus:text-white focus:px-4 focus:py-2 focus:rounded-lg"
+  >
+    Skip to main content
+  </a>
+
+  <Navbar />
+
+  <main id="main-content" tabindex="-1">
+    <slot />
+  </main>
+
+  <Footer />
+
+  <!-- ── Alpine.js: bundled via npm (tree-shaken, no CDN dependency) ───── -->
+  <script>
+    import Alpine from 'alpinejs';
+
+    document.addEventListener('alpine:init', () => {
+
+      // ── Global theme store — single source of truth shared by all components
+      (window as any).Alpine.store('theme', {
+        dark: localStorage.getItem('theme') !== 'light',
+        toggle() {
+          this.dark = !this.dark;
+          localStorage.setItem('theme', this.dark ? 'dark' : 'light');
+          document.documentElement.classList.toggle('dark', this.dark);
+        },
+      });
+
+      // Mobile menu
+      (window as any).Alpine.data('mobileMenu', () => ({
+        open: false,
+        toggle() { this.open = !this.open; },
+        close()  { this.open = false; },
+      }));
+
+      // FAQ accordion item
+      (window as any).Alpine.data('faqItem', () => ({
+        open: false,
+        toggle() { this.open = !this.open; },
+      }));
+
+    });
+
+    (window as any).Alpine = Alpine;
+    Alpine.start();
+  </script>
+
+</body>
+</html>

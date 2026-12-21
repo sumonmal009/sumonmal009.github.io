@@ -1,0 +1,75 @@
+---
+title: "Focus Tasks Pro"
+packageName: "com.propluslab.focustasks"
+tagline: "Deep work mode, habit tracking, and smart reminders — all stored locally on your device."
+category: "Productivity"
+status: "published"
+version: "2.5.1"
+minAndroid: "Android 11+"
+playStoreUrl: "https://play.google.com/store/apps/details?id=com.propluslab.focustasks"
+icon: "/images/apps/focus-tasks-pro/icon.svg"
+screenshots:
+  - src: "/images/apps/focus-tasks-pro/screen-1.svg"
+    caption: "Task dashboard with focus timer"
+  - src: "/images/apps/focus-tasks-pro/screen-2.svg"
+    caption: "Habit streak tracker"
+  - src: "/images/apps/focus-tasks-pro/screen-3.svg"
+    caption: "Weekly productivity report"
+privacyTier: "Local-First"
+permissions:
+  - name: "android.permission.POST_NOTIFICATIONS"
+    purpose: "Deliver task reminders and focus-session alerts on Android 13+. Fully optional — the app works without it."
+    isOptional: true
+  - name: "android.permission.SCHEDULE_EXACT_ALARM"
+    purpose: "Fire reminders at the precise time you set, not approximate system-scheduled windows."
+    isOptional: false
+  - name: "android.permission.RECEIVE_BOOT_COMPLETED"
+    purpose: "Re-schedule alarms after a device reboot so your reminders survive a restart."
+    isOptional: false
+  - name: "android.permission.VIBRATE"
+    purpose: "Vibration feedback for focus-session start/end cues and task completion. No audio required."
+    isOptional: true
+  - name: "android.permission.USE_BIOMETRIC"
+    purpose: "Optional app-lock — biometric authentication to open the app. No biometric data is stored by the app."
+    isOptional: true
+dataCollected:
+  - "None — all tasks, habits, and history are stored in a local Room database on your device"
+  - "No sync, no cloud backup, no analytics"
+thirdPartySdks:
+  - "None"
+hasUserAccounts: false
+releaseNotes:
+  - version: "2.5.1"
+    date: "2024-12-10"
+    highlights:
+      - "Fixed rare crash when scheduling alarms on Pixel 9 (Android 15)"
+      - "Improved battery optimization compatibility"
+  - version: "2.5.0"
+    date: "2024-11-01"
+    highlights:
+      - "New Focus Mode — full-screen Pomodoro timer with ambient sounds (stored locally)"
+      - "Habit streak visualization with heatmap calendar"
+      - "Bulk task completion with undo history"
+  - version: "2.4.0"
+    date: "2024-09-05"
+    highlights:
+      - "Recurring tasks with flexible RRULE scheduling"
+      - "Priority matrix (Eisenhower quadrants) view"
+      - "Widgets for home screen (1×1 and 4×1)"
+lastUpdated: "2024-12-10"
+---
+
+Focus Tasks Pro is a **no-account, no-subscription** task manager built for people who want deep-work discipline without handing their productivity data to a cloud service. Everything — tasks, habits, streaks, project notes — lives in an encrypted local database on your device.
+
+## Why Local-First?
+
+Your productivity patterns reveal a lot about you. Focus Tasks Pro keeps that data where it belongs: with you. There is no server to breach, no account to compromise, and no company mining your habits for advertising profiles.
+
+## Key Features
+
+- **Pomodoro + custom focus timers** with optional ambient soundscapes (audio files bundled locally)
+- **Habit tracker** with daily/weekly streaks, heatmap calendar, and missed-day recovery
+- **Priority Matrix** (Eisenhower quadrants) alongside a classic list view
+- **Recurring tasks** — hourly, daily, weekly, monthly, or custom RRULE expressions
+- **Home screen widgets** — today's task count, next deadline, and streak status
+- **Local encrypted backup** — export a JSON backup file; import on a new device without cloud

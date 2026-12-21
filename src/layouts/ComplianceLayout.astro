@@ -1,0 +1,138 @@
+---
+/**
+ * ComplianceLayout — clean, print-friendly wrapper for all Google Play
+ * compliance pages: privacy policies, terms, and account deletion pages.
+ *
+ * Requirements:
+ * - Readable as plain static HTML with no JS required
+ * - Print-friendly (navbar/footer hidden in print CSS)
+ * - Compatible with Android WebView / Custom Tabs
+ * - Developer entity string visible and machine-readable
+ */
+import BaseLayout from './BaseLayout.astro';
+import CopyUrlHelper from '@components/CopyUrlHelper.astro';
+import siteConfig from '@data/siteConfig.json';
+import { pageUrl } from '@utils/url';
+
+interface Props {
+  title:       string;
+  description?: string;
+  appName?:    string;
+  packageName?: string;
+  pageType:   'privacy' | 'terms' | 'delete-account' | 'global-privacy';
+  lastUpdated?: string;
+}
+
+const {
+  title,
+  description,
+  appName,
+  packageName,
+  pageType,
+  lastUpdated,
+} = Astro.props;
+
+const pageTypeLabels = {
+  'privacy':        'Privacy Policy',
+  'terms':          'Terms of Service',
+  'delete-account': 'Account & Data Deletion',
+  'global-privacy': 'Privacy Policy',
+};
+
+const pageLabel = pageTypeLabels[pageType];
+---
+
+<BaseLayout title={title} description={description} bodyClass="compliance-page">
+  <div class="min-h-screen bg-white dark:bg-obsidian-950">
+
+    <!-- Compliance banner strip — Google Play bot-readable -->
+    <div class="bg-obsidian-800 dark:bg-obsidian-900 border-b border-white/[0.06] print:hidden">
+      <div class="section-container py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-2 text-sm text-slate-400">
+          <!-- Shield icon -->
+          <svg class="w-4 h-4 text-brand-green flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 01.75 12.03c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-2.431-.69-4.705-1.891-6.63A11.961 11.961 0 0112 2.714z"/>
+          </svg>
+          <span>Official compliance page — <strong class="text-slate-300">Pro+ Developers Lab | Trusted Apps | 100% Privacy</strong></span>
+        </div>
+        <div class="flex items-center gap-3 no-print">
+          <CopyUrlHelper label="Copy page URL for Play Console" />
+          <a
+            href={pageUrl('')}
+            class="text-xs text-brand-blue hover:underline"
+          >← Back to developer site</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main compliance content -->
+    <div class="section-container py-10 lg:py-16">
+      <div class="max-w-3xl mx-auto">
+
+        <!-- Page header -->
+        <header class="mb-10 pb-8 border-b border-white/[0.07] dark:border-white/[0.07]">
+          <div class="flex flex-wrap items-center gap-2 mb-3 text-xs font-mono text-slate-500">
+            <span>Pro+ Developers Lab | Trusted Apps | 100% Privacy</span>
+            <span>·</span>
+            <span>{pageLabel}</span>
+            {appName && (
+              <>
+                <span>·</span>
+                <span>{appName}</span>
+              </>
+            )}
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-bold text-slate-100 dark:text-slate-100 mb-3">
+            {title}
+          </h1>
+
+          {appName && (
+            <div class="flex flex-wrap gap-3 text-sm font-mono">
+              <span class="badge-slate">{appName}</span>
+              {packageName && <span class="badge-blue">{packageName}</span>}
+            </div>
+          )}
+
+          {lastUpdated && (
+            <p class="mt-4 text-sm text-slate-500">
+              <strong class="text-slate-400">Effective Date / Last Updated:</strong>{' '}
+              {new Date(lastUpdated).toLocaleDateString('en-US', {
+                year:  'numeric',
+                month: 'long',
+                day:   'numeric',
+              })}
+            </p>
+          )}
+
+          <!-- CRITICAL: Developer entity for Google Play automated verification -->
+          <p class="mt-2 text-sm text-slate-500">
+            <strong class="text-slate-400">Developer / Data Controller:</strong>{' '}
+            <span class="font-mono">Pro+ Developers Lab | Trusted Apps | 100% Privacy</span>
+          </p>
+          <p class="text-sm text-slate-500">
+            <strong class="text-slate-400">Privacy contact:</strong>{' '}
+            <a href={`mailto:${siteConfig.contactEmail}`} class="text-brand-blue hover:underline font-mono">
+              {siteConfig.contactEmail}
+            </a>
+          </p>
+        </header>
+
+        <!-- Page content (injected by child pages) -->
+        <article class="legal-prose">
+          <slot />
+        </article>
+
+        <!-- Footer signature — machine-readable developer identity -->
+        <footer class="mt-16 pt-8 border-t border-white/[0.07]">
+          <p class="text-xs text-slate-600 font-mono leading-relaxed">
+            This document is published by and applies to applications developed and distributed by
+            <strong class="text-slate-500">Pro+ Developers Lab | Trusted Apps | 100% Privacy</strong>.
+            Contact: <a href={`mailto:${siteConfig.contactEmail}`} class="text-brand-blue">{siteConfig.contactEmail}</a>
+          </p>
+        </footer>
+
+      </div>
+    </div>
+  </div>
+</BaseLayout>

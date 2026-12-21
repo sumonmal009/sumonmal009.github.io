@@ -1,0 +1,15 @@
+# app-ads.txt — Pro+ Developers Lab | Trusted Apps | 100% Privacy
+# https://support.google.com/admob/answer/9012903
+#
+# Format: <ad-network-domain>, <publisher-id>, <relationship-type>, [<certification-authority-id>]
+# Relationship types: DIRECT | RESELLER
+#
+# ── Google AdMob / AdSense (replace with your actual Publisher ID) ─────────
+# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+#
+# ── Example: Unity Ads ────────────────────────────────────────────────────
+# unityads.unity3d.com, XXXXXXX, DIRECT
+#
+# This file is intentionally sparse — add entries here only when you
+# integrate an advertising SDK into one of your applications.
+# Keeping it present (even empty) satisfies AdMob's root-domain verification.

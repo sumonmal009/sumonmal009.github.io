@@ -1,0 +1,61 @@
+---
+title: "Privacy Vault Pro"
+packageName: "com.propluslab.privacyvault"
+tagline: "Fort Knox for your phone. Military-grade encryption, zero internet, zero leaks."
+category: "Privacy"
+status: "published"
+version: "3.2.0"
+minAndroid: "Android 10+"
+playStoreUrl: "https://play.google.com/store/apps/details?id=com.propluslab.privacyvault"
+icon: "/images/apps/privacy-vault-pro/icon.svg"
+screenshots:
+  - src: "/images/apps/privacy-vault-pro/screen-1.svg"
+    caption: "Encrypted vault dashboard"
+  - src: "/images/apps/privacy-vault-pro/screen-2.svg"
+    caption: "Secure file browser"
+  - src: "/images/apps/privacy-vault-pro/screen-3.svg"
+    caption: "Biometric lock screen"
+privacyTier: "100% Offline / Zero Data"
+permissions: []
+dataCollected:
+  - "None — 100% local processing"
+  - "No data ever leaves your device"
+  - "No analytics, no crash reporting, no telemetry"
+thirdPartySdks:
+  - "None"
+hasUserAccounts: false
+releaseNotes:
+  - version: "3.2.0"
+    date: "2024-12-01"
+    highlights:
+      - "AES-256-GCM encryption upgrade for all stored files"
+      - "Argon2id key derivation for stronger PIN/password protection"
+      - "New duress PIN feature — shows decoy vault under coercion"
+  - version: "3.1.0"
+    date: "2024-09-20"
+    highlights:
+      - "Biometric authentication (fingerprint + face unlock)"
+      - "Secure photo hiding with thumbnail scrubbing"
+      - "Export encrypted backup to local storage"
+  - version: "3.0.0"
+    date: "2024-07-01"
+    highlights:
+      - "Ground-up rebuild with Material You design"
+      - "Support for secure notes, passwords, and arbitrary files"
+      - "Offline-only architecture — INTERNET permission removed entirely"
+lastUpdated: "2024-12-01"
+---
+
+Privacy Vault Pro stores your passwords, private photos, sensitive documents, and secure notes using **AES-256-GCM encryption** — the same standard used by intelligence agencies and financial institutions. The app holds the **INTERNET** permission nowhere in its Android Manifest, making it physically impossible for your data to leave your device.
+
+## How It Works
+
+Your master passphrase (or biometric) is never stored — it's used to derive an encryption key via **Argon2id** (memory-hard, resistant to GPU cracking). Every file, photo, and note is encrypted individually before being written to storage. Deleting an item overwrites the ciphertext blocks before releasing them to the OS.
+
+## Key Features
+
+- **Zero-permission architecture** — no INTERNET, no CAMERA (optional for QR import), no CONTACTS
+- **Duress PIN** — entering your secondary PIN shows a convincing decoy vault
+- **Secure clipboard** — copied passwords auto-clear after 30 seconds
+- **Brute-force protection** — exponential back-off + optional wipe after N failed attempts
+- **Local encrypted backup** — export a password-protected archive to your Downloads folder for transfer

@@ -1,0 +1,5 @@
+# robots.txt — Pro+ Developers Lab | Trusted Apps | 100% Privacy
+User-agent: *
+Allow: /
+
+Sitemap: https://sumonmal009.github.io/sitemap-index.xml

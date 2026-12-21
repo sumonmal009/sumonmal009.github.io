@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2D1B69"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E879F9"/>
+      <stop offset="100%" stop-color="#C4B5FD"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+  <rect x="60" y="40" width="80" height="90" rx="8" fill="none" stroke="url(#icon)" stroke-width="6"/>
+  <path d="M78 40 V28 C78 16 122 16 122 28 V40" fill="none" stroke="url(#icon)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="100" cy="90" r="12" fill="url(#icon)"/>
+  <rect x="94" y="96" width="12" height="18" rx="4" fill="url(#icon)"/>
+  <rect x="20" y="150" width="160" height="2" rx="1" fill="rgba(255,255,255,0.15)"/>
+  <text x="100" y="178" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.7)">VAULT</text>
+</svg>

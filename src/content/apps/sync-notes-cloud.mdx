@@ -1,0 +1,78 @@
+---
+title: "Sync Notes Cloud"
+packageName: "com.propluslab.syncnotes"
+tagline: "Zero-knowledge encrypted notes that sync across all your devices — even we can't read them."
+category: "Productivity"
+status: "published"
+version: "1.8.3"
+minAndroid: "Android 10+"
+playStoreUrl: "https://play.google.com/store/apps/details?id=com.propluslab.syncnotes"
+icon: "/images/apps/sync-notes-cloud/icon.svg"
+screenshots:
+  - src: "/images/apps/sync-notes-cloud/screen-1.svg"
+    caption: "Notes list with sync status"
+  - src: "/images/apps/sync-notes-cloud/screen-2.svg"
+    caption: "Rich text editor with Markdown"
+  - src: "/images/apps/sync-notes-cloud/screen-3.svg"
+    caption: "Account & sync settings"
+privacyTier: "Cloud Sync"
+permissions:
+  - name: "android.permission.INTERNET"
+    purpose: "Required for end-to-end encrypted note synchronization across your devices. Never used for analytics or tracking."
+    isOptional: false
+  - name: "android.permission.ACCESS_NETWORK_STATE"
+    purpose: "Detect network availability to queue sync operations and show offline status indicator."
+    isOptional: false
+  - name: "android.permission.USE_BIOMETRIC"
+    purpose: "Optional biometric lock for the app. No biometric data stored or transmitted."
+    isOptional: true
+  - name: "android.permission.POST_NOTIFICATIONS"
+    purpose: "Notify you when a sync conflict requires manual resolution (Android 13+). Optional."
+    isOptional: true
+dataCollected:
+  - "Account email address (used only for authentication — never sold or shared)"
+  - "Encrypted note ciphertext (zero-knowledge: we cannot decrypt your notes)"
+  - "Note metadata: encrypted title hash, last-modified timestamp, sync version vector"
+  - "No IP logging, no analytics, no advertising data"
+thirdPartySdks:
+  - "None — authentication and sync use our own self-hosted infrastructure"
+hasUserAccounts: true
+releaseNotes:
+  - version: "1.8.3"
+    date: "2024-12-05"
+    highlights:
+      - "Security patch: upgraded TLS certificate pinning"
+      - "Fixed sync conflict resolution edge case with simultaneous edits"
+  - version: "1.8.0"
+    date: "2024-10-15"
+    highlights:
+      - "End-to-end encryption upgrade: XChaCha20-Poly1305 replaces AES-CBC"
+      - "Account deletion now fully self-service within the app"
+      - "Conflict resolution UI with diff viewer"
+  - version: "1.7.0"
+    date: "2024-08-01"
+    highlights:
+      - "Rich Markdown editor with live preview"
+      - "Folder organization with nested notebooks"
+      - "Offline-first: full read/write access with no connectivity"
+lastUpdated: "2024-12-05"
+---
+
+Sync Notes Cloud uses **zero-knowledge end-to-end encryption** (XChaCha20-Poly1305) to sync your notes across devices. Notes are encrypted on-device with a key derived from your password before ever touching our servers. Our infrastructure stores only ciphertext — mathematically impossible to read without your key.
+
+## Zero-Knowledge Architecture
+
+Your notes are encrypted with a key that only exists on your devices, derived from your master password using **Argon2id**. When you sync, our servers receive opaque ciphertext blobs. Even a full server compromise cannot expose your note content.
+
+## Account & Data Deletion
+
+You have the right to permanently delete your account and all associated data at any time. See the **[Delete Account & Data](/apps/sync-notes-cloud/delete-account)** page for the self-service process or to submit a deletion request by email. All encrypted data is purged within **7 business days** of a confirmed deletion request.
+
+## Key Features
+
+- **XChaCha20-Poly1305** encryption on-device, before sync
+- **Offline-first** — full functionality without network; sync when connected
+- **Rich Markdown** editor with live preview, tables, and code blocks
+- **Conflict resolution** — visual diff when two devices edit the same note simultaneously
+- **Notebook organization** — nested folders, tags, and starred notes
+- **Self-service account deletion** — permanent, verifiable, within 7 days

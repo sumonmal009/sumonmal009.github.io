@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640">
+  <rect width="360" height="640" fill="#061128"/>
+  <rect x="0" y="0" width="360" height="56" fill="#091A3D"/>
+  <text x="20" y="37" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#E0EEFF">Focus Tasks Pro</text>
+  <circle cx="180" cy="200" r="80" fill="#0D1E42"/>
+  <circle cx="180" cy="200" r="80" stroke="#1E5EBF" stroke-width="2" fill="none"/>
+  <circle cx="180" cy="200" r="68" fill="none" stroke="#4F7FFF" stroke-width="6" stroke-dasharray="427 0" stroke-dashoffset="107"/>
+  <text x="180" y="190" text-anchor="middle" font-family="system-ui,sans-serif" font-size="36" font-weight="700" fill="#E0EEFF">25:00</text>
+  <text x="180" y="215" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="#4F7FFF">FOCUS SESSION</text>
+  <rect x="136" y="308" width="88" height="40" rx="20" fill="#4F7FFF"/>
+  <text x="180" y="333" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="white">▶  Start</text>
+  <rect x="16" y="366" width="328" height="1" fill="rgba(255,255,255,0.08)"/>
+  <text x="20" y="392" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="rgba(255,255,255,0.4)" letter-spacing="1">TODAY'S TASKS</text>
+  <rect x="16" y="406" width="328" height="44" rx="10" fill="#0D1E42"/>
+  <circle cx="36" cy="428" r="10" fill="none" stroke="#4F7FFF" stroke-width="2"/>
+  <text x="56" y="432" font-family="system-ui,sans-serif" font-size="14" fill="#E0EEFF">Review Q4 analytics report</text>
+  <rect x="16" y="460" width="328" height="44" rx="10" fill="#0D1E42"/>
+  <circle cx="36" cy="482" r="10" fill="#10B981"/>
+  <text x="36" y="486" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="white">✓</text>
+  <text x="56" y="486" font-family="system-ui,sans-serif" font-size="14" fill="rgba(255,255,255,0.4)" text-decoration="line-through">Morning standup</text>
+  <rect x="16" y="514" width="328" height="44" rx="10" fill="#0D1E42"/>
+  <circle cx="36" cy="536" r="10" fill="none" stroke="#4F7FFF" stroke-width="2"/>
+  <text x="56" y="540" font-family="system-ui,sans-serif" font-size="14" fill="#E0EEFF">Write unit tests for auth module</text>
+</svg>

@@ -1,0 +1,308 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import InteractivePhoneMockup from '@components/InteractivePhoneMockup.astro';
+import PermissionInspector from '@components/PermissionInspector.astro';
+import PrivacyBadge from '@components/PrivacyBadge.astro';
+import CopyUrlHelper from '@components/CopyUrlHelper.astro';
+import siteConfig from '@data/siteConfig.json';
+import { asset, pageUrl } from '@utils/url';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map(entry => ({
+    params: { slug: entry.id },
+    props:  { entry },
+  }));
+}
+
+const { entry }  = Astro.props;
+const { slug }   = Astro.params;
+const app        = entry.data;
+const { Content } = await render(entry);
+
+const base       = import.meta.env.BASE_URL;
+const url        = (path: string) => pageUrl(path);
+const pageUrl_   = pageUrl(`apps/${slug}`);
+const privacyUrl = pageUrl(`apps/${slug}/privacy`);
+const termsUrl   = pageUrl(`apps/${slug}/terms`);
+const deleteUrl  = pageUrl(`apps/${slug}/delete-account`);
+
+const statusConfig = {
+  'published':   { label: 'Live on Google Play', cls: 'status-published' },
+  'beta':        { label: 'Closed Beta',          cls: 'status-beta'      },
+  'coming-soon': { label: 'Coming Soon',          cls: 'status-coming-soon'},
+};
+const { label: statusLabel, cls: statusCls } = statusConfig[app.status];
+---
+
+<BaseLayout
+  title={`${app.title} — Pro+ Developers Lab`}
+  description={app.tagline}
+>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       APP HERO
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="pt-12 pb-10 md:pt-16 md:pb-14 border-b border-white/[0.06]">
+    <div class="section-container">
+      <div class="flex flex-col lg:flex-row gap-10 items-start lg:items-center">
+
+        <!-- Left: app info -->
+        <div class="flex-1">
+          <!-- Breadcrumb -->
+          <nav class="text-xs text-slate-600 font-mono mb-5" aria-label="Breadcrumb">
+            <a href={pageUrl('')} class="hover:text-slate-400 transition-colors">Apps</a>
+            <span class="mx-1.5">›</span>
+            <span class="text-slate-400">{app.title}</span>
+          </nav>
+
+          <!-- Icon + title row -->
+          <div class="flex items-start gap-4 mb-5">
+            <img
+              src={asset(app.icon)}
+              alt={`${app.title} icon`}
+              width="80"
+              height="80"
+              loading="eager"
+              class="w-20 h-20 rounded-3xl bg-obsidian-800 border border-white/[0.08] flex-shrink-0"
+            />
+            <div>
+              <span class={`${statusCls} mb-2 inline-flex`}>{statusLabel}</span>
+              <h1 class="text-2xl sm:text-3xl font-bold text-white leading-tight mb-1">
+                {app.title}
+              </h1>
+              <code class="text-xs text-slate-600 font-mono">{app.packageName}</code>
+            </div>
+          </div>
+
+          <!-- Tagline -->
+          <p class="text-slate-300 text-lg leading-relaxed mb-6 max-w-xl">
+            {app.tagline}
+          </p>
+
+          <!-- Meta chips -->
+          <div class="flex flex-wrap gap-2 mb-7">
+            <PrivacyBadge tier={app.privacyTier} />
+            <span class="badge-blue">v{app.version}</span>
+            <span class="badge-slate">{app.minAndroid}</span>
+            <span class="badge-slate">{app.category}</span>
+          </div>
+
+          <!-- CTA buttons -->
+          <div class="flex flex-wrap gap-3">
+            {app.status === 'published' && (
+              <a
+                href={app.playStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-primary text-sm"
+                aria-label={`Download ${app.title} on Google Play (opens in new tab)`}
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M3.18 23.76a2 2 0 002.24-.38l12.36-7.14-3.3-3.3L3.18 23.76zM.6 1.08A2 2 0 000 2.52v18.96a2 2 0 00.6 1.44l.06.06L10.62 12.9l-.06-.06L.6 1.08zM23.4 10.44l-2.52-1.44-3.6 2.08 3.6 3.6 2.52-1.44a2 2 0 000-2.8zM5.42.62L14.49 9.7l-3.3 3.3L5.42.62z"/>
+                </svg>
+                Get on Google Play
+              </a>
+            )}
+            <a href={privacyUrl} class="btn-secondary text-sm">Privacy Policy</a>
+
+            <!-- Play Console URL helper (subtle, for dev use) -->
+            <div class="hidden sm:block">
+              <CopyUrlHelper label="Copy page URL" />
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: interactive phone mockup -->
+        <div class="flex-shrink-0 self-center">
+          <InteractivePhoneMockup
+            screenshots={app.screenshots}
+            appName={app.title}
+            interactiveDemoUrl={app.interactiveDemoUrl}
+          />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       APP DESCRIPTION (from MDX body)
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="py-14 border-b border-white/[0.06]">
+    <div class="section-container">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+        <!-- MDX content -->
+        <div class="prose prose-invert max-w-none
+                    prose-headings:text-slate-200 prose-headings:font-bold
+                    prose-p:text-slate-400 prose-p:leading-relaxed
+                    prose-a:text-brand-blue prose-a:no-underline hover:prose-a:underline
+                    prose-strong:text-slate-300 prose-li:text-slate-400
+                    prose-code:text-brand-blue prose-code:bg-obsidian-800 prose-code:px-1 prose-code:rounded
+                    prose-h2:text-xl prose-h2:mt-8 prose-h2:mb-3
+                    prose-ul:space-y-1">
+          <Content />
+        </div>
+
+        <!-- Permission Inspector -->
+        <div>
+          <h2 class="text-sm font-semibold text-slate-500 uppercase tracking-widest mb-5">
+            Privacy & Permissions
+          </h2>
+          <PermissionInspector
+            permissions={app.permissions}
+            appName={app.title}
+            hasUserAccounts={app.hasUserAccounts}
+            privacyTier={app.privacyTier}
+          />
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       DATA SAFETY SUMMARY CARD
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="py-14 border-b border-white/[0.06] bg-obsidian-900/30">
+    <div class="section-container">
+      <h2 class="text-xl font-bold text-white mb-8">Data Safety Summary</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+
+        <!-- Data collected -->
+        <div class="glass-card p-5">
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-4 h-4 text-brand-blue" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.25 6.375c0 2.278-3.694 4.125-8.25 4.125S3.75 8.653 3.75 6.375m16.5 0c0-2.278-3.694-4.125-8.25-4.125S3.75 4.097 3.75 6.375m16.5 0v11.25c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125V6.375m16.5 0v3.75m-16.5-3.75v3.75m16.5 0v3.75C20.25 16.153 16.556 18 12 18s-8.25-1.847-8.25-4.125v-3.75m16.5 0c0 2.278-3.694 4.125-8.25 4.125s-8.25-1.847-8.25-4.125"/>
+            </svg>
+            <h3 class="text-sm font-semibold text-slate-300">Data Collected</h3>
+          </div>
+          <ul class="space-y-1.5">
+            {app.dataCollected.map(d => (
+              <li class="text-xs text-slate-500 flex items-start gap-2">
+                <span class="text-brand-green mt-0.5">·</span>
+                {d}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- Third-party SDKs -->
+        <div class="glass-card p-5">
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-4 h-4 text-brand-purple" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M14.25 9.75L16.5 12l-2.25 2.25m-4.5 0L7.5 12l2.25-2.25M6 20.25h12A2.25 2.25 0 0020.25 18V6A2.25 2.25 0 0018 3.75H6A2.25 2.25 0 003.75 6v12A2.25 2.25 0 006 20.25z"/>
+            </svg>
+            <h3 class="text-sm font-semibold text-slate-300">Third-Party SDKs</h3>
+          </div>
+          <ul class="space-y-1.5">
+            {app.thirdPartySdks.map(sdk => (
+              <li class="text-xs text-slate-500 flex items-start gap-2">
+                <span class="text-brand-purple mt-0.5">·</span>
+                {sdk}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <!-- User accounts -->
+        <div class="glass-card p-5">
+          <div class="flex items-center gap-2 mb-4">
+            <svg class="w-4 h-4 text-brand-amber" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+            </svg>
+            <h3 class="text-sm font-semibold text-slate-300">User Accounts</h3>
+          </div>
+          {app.hasUserAccounts ? (
+            <div>
+              <p class="text-xs text-sky-400 mb-2">Account registration required for sync features.</p>
+              <a href={deleteUrl} class="text-xs text-brand-blue hover:underline">
+                Account & Data Deletion →
+              </a>
+            </div>
+          ) : (
+            <p class="text-xs text-brand-green">
+              No user accounts — zero personal data stored on our servers.
+            </p>
+          )}
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       RELEASE NOTES
+  ═══════════════════════════════════════════════════════════════════════ -->
+  {app.releaseNotes.length > 0 && (
+    <section class="py-14 border-b border-white/[0.06]">
+      <div class="section-container">
+        <h2 class="text-xl font-bold text-white mb-8">Release Notes</h2>
+        <div class="max-w-2xl space-y-6">
+          {app.releaseNotes.map((r, i) => (
+            <div class="relative pl-6">
+              <!-- Timeline line -->
+              {i < app.releaseNotes.length - 1 && (
+                <div class="absolute left-[7px] top-6 bottom-0 w-px bg-white/[0.06]"></div>
+              )}
+              <!-- Dot -->
+              <div class={`absolute left-0 top-1 w-3.5 h-3.5 rounded-full border-2 flex-shrink-0
+                           ${i === 0 ? 'bg-brand-blue border-brand-blue' : 'bg-obsidian-800 border-white/20'}`}>
+              </div>
+
+              <div>
+                <div class="flex flex-wrap items-center gap-3 mb-2">
+                  <span class="font-mono text-sm font-semibold text-slate-200">v{r.version}</span>
+                  <span class="text-xs text-slate-600 font-mono">{r.date}</span>
+                  {i === 0 && <span class="badge-green text-[10px]">Latest</span>}
+                </div>
+                <ul class="space-y-1">
+                  {r.highlights.map(h => (
+                    <li class="text-sm text-slate-400 flex items-start gap-2">
+                      <span class="text-brand-blue mt-0.5">+</span>
+                      {h}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       COMPLIANCE FOOTER LINKS
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="py-10 bg-obsidian-900/40">
+    <div class="section-container">
+      <h2 class="text-xs font-semibold text-slate-600 uppercase tracking-widest mb-5">
+        Google Play Compliance URLs — {app.title}
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {[
+          { href: pageUrl_,   label: 'App Website',         note: 'Store Listing → Website URL',           icon: '🌐' },
+          { href: privacyUrl, label: 'Privacy Policy',      note: 'App Content → Privacy Policy',          icon: '🔒' },
+          { href: deleteUrl,  label: 'Delete Account/Data', note: 'Data Safety → Account Deletion URL',    icon: '🗑️' },
+          { href: termsUrl,   label: 'Terms of Service',    note: 'Store Listing → Terms of Service',      icon: '📄' },
+        ].map(link => (
+          <a
+            href={link.href}
+            class="glass-card p-4 hover:border-brand-blue/20 hover:shadow-card-hover
+                   transition-all duration-200 group"
+          >
+            <span class="text-xl block mb-2">{link.icon}</span>
+            <p class="text-xs font-semibold text-slate-300 group-hover:text-white transition-colors">
+              {link.label}
+            </p>
+            <p class="text-[10px] text-slate-600 mt-1 font-mono">{link.note}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

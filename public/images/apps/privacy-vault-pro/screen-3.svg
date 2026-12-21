@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640">
+  <rect width="360" height="640" fill="#0D0A1E"/>
+  <circle cx="180" cy="260" r="80" fill="#1E1540"/>
+  <circle cx="180" cy="260" r="80" stroke="#7C3AED" stroke-width="2" fill="none"/>
+  <circle cx="180" cy="260" r="60" fill="none" stroke="#C4B5FD" stroke-width="1" stroke-dasharray="4 4"/>
+  <text x="180" y="270" text-anchor="middle" font-family="system-ui,sans-serif" font-size="48" fill="#C4B5FD">👆</text>
+  <text x="180" y="380" text-anchor="middle" font-family="system-ui,sans-serif" font-size="20" font-weight="700" fill="#E8E0FF">Touch to Unlock</text>
+  <text x="180" y="410" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="#8B7EC8">or enter your master passphrase</text>
+  <rect x="60" y="440" width="240" height="48" rx="12" fill="#1E1540" stroke="rgba(124,58,237,0.5)" stroke-width="1"/>
+  <text x="180" y="469" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" fill="rgba(255,255,255,0.4)">••••••••••••</text>
+  <rect x="60" y="504" width="240" height="48" rx="12" fill="#7C3AED"/>
+  <text x="180" y="533" text-anchor="middle" font-family="system-ui,sans-serif" font-size="15" font-weight="600" fill="white">Unlock Vault</text>
+  <text x="180" y="590" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="rgba(255,255,255,0.3)">Zero internet • AES-256-GCM • 100% Offline</text>
+</svg>

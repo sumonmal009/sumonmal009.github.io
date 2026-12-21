@@ -1,0 +1,220 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@layouts/BaseLayout.astro';
+import FilterBar from '@components/FilterBar.astro';
+import siteConfig from '@data/siteConfig.json';
+import { asset, pageUrl } from '@utils/url';
+
+const apps = await getCollection('apps');
+
+// Sort: published first, then beta, then coming-soon; then alphabetical
+const sorted = [...apps].sort((a, b) => {
+  const order = { published: 0, beta: 1, 'coming-soon': 2 };
+  const diff = order[a.data.status] - order[b.data.status];
+  return diff !== 0 ? diff : a.data.title.localeCompare(b.data.title);
+});
+
+// Minimal data for the client-side filter — icons pre-resolved with BASE_URL
+const appSummaries = sorted.map(e => ({
+  id:          e.id,
+  title:       e.data.title,
+  tagline:     e.data.tagline,
+  icon:        asset(e.data.icon),   // ← prefixed so Alpine.js works on subpaths
+  category:    e.data.category,
+  status:      e.data.status,
+  privacyTier: e.data.privacyTier,
+  playStoreUrl: e.data.playStoreUrl,
+  version:     e.data.version,
+}));
+
+const publishedCount  = apps.filter(a => a.data.status === 'published').length;
+const totalCount      = apps.length;
+const base = import.meta.env.BASE_URL;
+---
+
+<BaseLayout
+  title={siteConfig.seo.defaultTitle}
+  description={siteConfig.seo.defaultDescription}
+>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       HERO SECTION
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="relative overflow-hidden pt-16 pb-20 md:pt-24 md:pb-28">
+
+    <!-- Background glow blobs -->
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-32 -left-32 w-96 h-96 bg-brand-blue/10 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 right-0 w-80 h-80 bg-brand-purple/10 rounded-full blur-3xl"></div>
+    </div>
+
+    <div class="section-container relative">
+      <div class="max-w-3xl mx-auto text-center">
+
+        <!-- Eyebrow label -->
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full
+                    bg-brand-green/10 border border-brand-green/20 mb-6
+                    text-xs font-semibold text-brand-green tracking-wide">
+          <span class="w-1.5 h-1.5 bg-brand-green rounded-full animate-pulse-soft"></span>
+          Official Developer Portfolio
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-5 leading-[1.1]"
+            style="color: var(--text-1); letter-spacing: -0.03em;">
+          Privacy-First
+          <span class="text-gradient"> Android Apps</span>
+          <br />That Trust You Back
+        </h1>
+
+        <!-- Subheadline -->
+        <p class="text-lg leading-relaxed mb-8 max-w-2xl mx-auto" style="color: var(--text-2)">
+          Every app from <strong style="color: var(--text-1)">Pro+ Developers Lab</strong> ships with
+          transparent permissions, zero hidden data collection, and clean static
+          privacy policies — ready for Google Play audit.
+        </p>
+
+        <!-- CTA buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3 mb-12">
+          <a
+            href="#apps"
+            class="btn-primary text-sm"
+          >
+            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/>
+            </svg>
+            Browse {totalCount} Apps
+          </a>
+          <a
+            href={siteConfig.playStoreDeveloperUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary text-sm"
+          >
+            View on Google Play ↗
+          </a>
+        </div>
+
+        <!-- Live stats bar -->
+        <div class="inline-flex flex-wrap justify-center gap-6 sm:gap-10 px-6 py-4
+                    glass-card text-center divide-x" style="border-color: var(--border-color)">
+          <div class="px-4">
+            <span class="block text-3xl font-bold" style="color: var(--text-1)">{publishedCount}</span>
+            <span class="text-xs uppercase tracking-wider font-semibold" style="color: var(--text-3)">Live Apps</span>
+          </div>
+          <div class="px-4">
+            <span class="block text-3xl font-bold" style="color: var(--text-1)">0</span>
+            <span class="text-xs uppercase tracking-wider font-semibold" style="color: var(--text-3)">Trackers</span>
+          </div>
+          <div class="px-4">
+            <span class="block text-3xl font-bold" style="color: var(--text-1)">100%</span>
+            <span class="text-xs uppercase tracking-wider font-semibold" style="color: var(--text-3)">Privacy</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       PRIVACY PLEDGE STRIP
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="py-14 border-y border-white/[0.06] bg-obsidian-900/40">
+    <div class="section-container">
+      <h2 class="text-center text-xs font-semibold uppercase tracking-widest mb-8"
+          style="color: var(--text-3)">
+        Our 100% Privacy Pledge
+      </h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {[
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 6.364a9 9 0 01-2.167-9.238m7.824 2.167a1 1 0 111.414 1.414m-1.414-1.414L3 3"/>`,
+            title: 'Zero Hidden Network Calls',
+            body: 'Our offline apps hold no INTERNET permission — data cannot physically leave your device.',
+          },
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>`,
+            title: 'Transparent Permissions',
+            body: 'Every permission is listed with a plain-language reason — no ambiguity, no catch-all requests.',
+          },
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 01.75 12.03c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-2.431-.69-4.705-1.891-6.63A11.961 11.961 0 0112 2.714z"/>`,
+            title: 'No Third-Party SDKs',
+            body: 'No analytics frameworks, no crash reporters, no ad SDKs bundled unless explicitly disclosed.',
+          },
+          {
+            icon: `<path stroke-linecap="round" stroke-linejoin="round" d="M14.74 9l-.346 9m-4.788 0L9.26 9m9.968-3.21c.342.052.682.107 1.022.166m-1.022-.165L18.16 19.673a2.25 2.25 0 01-2.244 2.077H8.084a2.25 2.25 0 01-2.244-2.077L4.772 5.79m14.456 0a48.108 48.108 0 00-3.478-.397m-12 .562c.34-.059.68-.114 1.022-.165m0 0a48.11 48.11 0 013.478-.397m7.5 0v-.916c0-1.18-.91-2.164-2.09-2.201a51.964 51.964 0 00-3.32 0c-1.18.037-2.09 1.022-2.09 2.201v.916m7.5 0a48.667 48.667 0 00-7.5 0"/>`,
+            title: 'Full Data Deletion',
+            body: 'Cloud apps offer one-click account deletion. Offline apps store nothing on our servers — ever.',
+          },
+        ].map(item => (
+          <div class="glass-card p-5 flex flex-col gap-3">
+            <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0"
+                 style="background: color-mix(in srgb, var(--accent) 10%, transparent); border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent)">
+              <svg class="w-4.5 h-4.5" style="color: var(--accent)" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <Fragment set:html={item.icon} />
+              </svg>
+            </div>
+            <h3 class="text-sm font-semibold" style="color: var(--text-1)">{item.title}</h3>
+            <p class="text-xs leading-relaxed" style="color: var(--text-3)">{item.body}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       APP SHOWCASE WITH FILTER
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section id="apps" class="py-16 md:py-20">
+    <div class="section-container">
+
+      <!-- Section header -->
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+        <div>
+          <h2 class="text-2xl sm:text-3xl font-bold mb-2" style="color: var(--text-1); letter-spacing: -0.025em">App Showcase</h2>
+          <p class="text-sm" style="color: var(--text-3)">
+            {totalCount} apps · {publishedCount} live on Google Play
+          </p>
+        </div>
+        <a
+          href={siteConfig.playStoreDeveloperUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary text-sm self-start sm:self-auto"
+        >
+          View all on Play Store ↗
+        </a>
+      </div>
+
+      <!-- Filter + Grid (all client-side) -->
+      <FilterBar apps={appSummaries} total={totalCount} />
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       DEVELOPER IDENTITY (Google Play verification anchor)
+  ═══════════════════════════════════════════════════════════════════════ -->
+  <section class="py-14 border-t border-white/[0.06] bg-obsidian-900/30">
+    <div class="section-container text-center max-w-2xl">
+      <p class="text-xs font-mono uppercase tracking-widest mb-3" style="color: var(--text-3)">Official Google Play Developer</p>
+      <p class="text-xl font-bold mb-4" style="color: var(--text-1); letter-spacing: -0.02em">
+        Pro+ Developers Lab | Trusted Apps | 100% Privacy
+      </p>
+      <p class="text-sm mb-6" style="color: var(--text-3)">
+        All applications listed on this site are published under this exact developer account name on Google Play.
+      </p>
+      <div class="flex flex-wrap justify-center gap-3">
+        <a href={siteConfig.playStoreDeveloperUrl} target="_blank" rel="noopener noreferrer" class="btn-secondary text-sm">
+          Developer Page on Google Play ↗
+        </a>
+        <a href={pageUrl('privacy')}
+          class="btn-secondary text-sm">
+          Privacy Policy Hub
+        </a>
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>

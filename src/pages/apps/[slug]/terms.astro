@@ -1,0 +1,165 @@
+---
+import { getCollection } from 'astro:content';
+import ComplianceLayout from '@layouts/ComplianceLayout.astro';
+import siteConfig from '@data/siteConfig.json';
+
+export async function getStaticPaths() {
+  const apps = await getCollection('apps');
+  return apps.map(entry => ({
+    params: { slug: entry.id },
+    props:  { entry },
+  }));
+}
+
+const { entry } = Astro.props;
+const { slug }  = Astro.params;
+const app       = entry.data;
+
+import { pageUrl } from '@utils/url';
+
+const base       = import.meta.env.BASE_URL;
+const url        = (path: string) => pageUrl(path);
+const privacyUrl = url(`apps/${slug}/privacy`);
+const deleteUrl  = url(`apps/${slug}/delete-account`);
+---
+
+<ComplianceLayout
+  title={`Terms of Service — ${app.title}`}
+  description={`Terms of Service / EULA for ${app.title} (${app.packageName}) published by Pro+ Developers Lab | Trusted Apps | 100% Privacy.`}
+  pageType="terms"
+  appName={app.title}
+  packageName={app.packageName}
+  lastUpdated={app.lastUpdated}
+>
+
+  <p>
+    Please read these Terms of Service ("<strong>Terms</strong>") carefully before installing or using
+    <strong>{app.title}</strong>. By downloading, installing, or using the application, you agree to
+    be bound by these Terms. If you do not agree, do not install or use the application.
+  </p>
+
+  <h2>1. License Grant</h2>
+  <p>
+    Subject to your compliance with these Terms, <strong>Pro+ Developers Lab | Trusted Apps | 100% Privacy</strong>
+    ("<strong>Licensor</strong>", "<strong>we</strong>", "<strong>our</strong>") grants you a personal,
+    non-exclusive, non-transferable, revocable, limited licence to:
+  </p>
+  <ul>
+    <li>Download and install one copy of {app.title} on Android devices that you own or control.</li>
+    <li>Use the application strictly for your own personal, non-commercial purposes.</li>
+  </ul>
+  <p>
+    You may not: sublicense, sell, resell, transfer, assign, or commercially exploit the application;
+    reverse engineer, decompile, or disassemble the application (except as permitted by applicable law);
+    remove or alter any proprietary notices or labels; or use the application in any way that violates
+    applicable law.
+  </p>
+
+  <h2>2. Intellectual Property</h2>
+  <p>
+    {app.title} and all related content, trademarks, service marks, logos, and intellectual property
+    are owned by or licensed to Pro+ Developers Lab | Trusted Apps | 100% Privacy. Nothing in these
+    Terms transfers any intellectual property rights to you. All rights not expressly granted are reserved.
+  </p>
+
+  <h2>3. Acceptable Use</h2>
+  <p>You agree not to use {app.title} to:</p>
+  <ul>
+    <li>Violate any applicable local, national, or international law or regulation.</li>
+    <li>Circumvent, disable, or interfere with security-related features of the application.</li>
+    <li>Store or transmit any unlawful, harmful, defamatory, obscene, or otherwise objectionable content.</li>
+    <li>Attempt to gain unauthorized access to any network, system, or data.</li>
+    <li>Interfere with other users' use of the application or any related services.</li>
+  </ul>
+
+  {app.hasUserAccounts && (
+    <>
+      <h2>4. User Accounts</h2>
+      <p>
+        If {app.title} requires account registration, you are responsible for maintaining the
+        confidentiality of your credentials and for all activities under your account.
+        You must notify us immediately of any unauthorized use at{' '}
+        <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>.
+        We reserve the right to terminate accounts that violate these Terms.
+      </p>
+    </>
+  )}
+
+  <h2>{app.hasUserAccounts ? '5' : '4'}. In-App Purchases & Subscriptions</h2>
+  <p>
+    {app.title} may offer optional in-app purchases or subscriptions processed exclusively through
+    Google Play Billing. All purchases are subject to Google Play's Terms of Service and refund
+    policies. Subscriptions auto-renew unless cancelled at least 24 hours before the end of the
+    current billing period. To cancel, manage your subscriptions in the Google Play Store app.
+  </p>
+  <p>
+    If {app.title} is currently offered as a free application with no in-app purchases, this section
+    does not apply. Check the Google Play listing for current pricing.
+  </p>
+
+  <h2>{app.hasUserAccounts ? '6' : '5'}. Disclaimer of Warranties</h2>
+  <p>
+    <strong>
+      {app.title.toUpperCase()} IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT ANY WARRANTIES OF ANY KIND,
+      EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY,
+      FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT.
+    </strong>
+  </p>
+  <p>
+    We do not warrant that the application will be uninterrupted, error-free, or completely secure.
+    You use the application at your own risk. We are not responsible for any loss of data stored
+    within the application.
+  </p>
+
+  <h2>{app.hasUserAccounts ? '7' : '6'}. Limitation of Liability</h2>
+  <p>
+    To the fullest extent permitted by applicable law,
+    <strong>Pro+ Developers Lab | Trusted Apps | 100% Privacy</strong> and its affiliates,
+    officers, employees, and licensors shall not be liable for any indirect, incidental, special,
+    consequential, or punitive damages, including loss of profits, data, goodwill, or other
+    intangible losses, arising out of or in connection with:
+  </p>
+  <ul>
+    <li>Your use of or inability to use the application.</li>
+    <li>Unauthorized access to or alteration of your data stored within the app.</li>
+    <li>Any other matter relating to the application.</li>
+  </ul>
+  <p>
+    Our total liability to you for any claims under these Terms shall not exceed the amount you
+    paid for the application in the 12 months preceding the claim (or £10 / €10 / $10 if the
+    application was free).
+  </p>
+
+  <h2>{app.hasUserAccounts ? '8' : '7'}. Privacy</h2>
+  <p>
+    Your use of {app.title} is also governed by our{' '}
+    <a href={privacyUrl}>Privacy Policy</a>, which is incorporated into these Terms by reference.
+    {app.hasUserAccounts && (
+      <>
+        {' '}For account deletion, see the{' '}<a href={deleteUrl}>Account & Data Deletion</a>{' '}page.
+      </>
+    )}
+  </p>
+
+  <h2>{app.hasUserAccounts ? '9' : '8'}. Changes to These Terms</h2>
+  <p>
+    We may update these Terms at any time. The revised date will be reflected in the "Last Updated"
+    header. Your continued use of {app.title} after the effective date of any changes constitutes
+    acceptance of the updated Terms.
+  </p>
+
+  <h2>{app.hasUserAccounts ? '10' : '9'}. Governing Law</h2>
+  <p>
+    These Terms shall be governed by and construed in accordance with applicable law, without
+    regard to conflict of law principles. Any dispute arising from or relating to these Terms
+    shall be subject to the exclusive jurisdiction of the courts of the developer's jurisdiction,
+    unless otherwise required by applicable consumer protection law in your country.
+  </p>
+
+  <h2>{app.hasUserAccounts ? '11' : '10'}. Contact</h2>
+  <p>
+    For questions about these Terms, contact us at:
+    <a href={`mailto:${siteConfig.supportEmail}`}>{siteConfig.supportEmail}</a>
+  </p>
+
+</ComplianceLayout>

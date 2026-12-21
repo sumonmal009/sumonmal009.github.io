@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A2463"/>
+      <stop offset="100%" stop-color="#1E5EBF"/>
+    </linearGradient>
+    <linearGradient id="icon" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect width="200" height="200" rx="44" fill="url(#bg)"/>
+  <circle cx="100" cy="90" r="46" fill="none" stroke="url(#icon)" stroke-width="6"/>
+  <path d="M100 90 L100 55" stroke="url(#icon)" stroke-width="6" stroke-linecap="round"/>
+  <path d="M100 90 L128 100" stroke="url(#icon)" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="100" cy="90" r="4" fill="url(#icon)"/>
+  <rect x="20" y="150" width="160" height="2" rx="1" fill="rgba(255,255,255,0.15)"/>
+  <text x="100" y="178" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="rgba(255,255,255,0.7)">FOCUS</text>
+</svg>

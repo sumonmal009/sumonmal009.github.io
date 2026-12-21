@@ -1,0 +1,165 @@
+---
+/**
+ * InteractivePhoneMockup — CSS/JS Android phone frame with screenshot carousel.
+ * Uses Alpine.js for swipe/click navigation. Touch-aware.
+ */
+
+import { asset } from '@utils/url';
+
+interface Screenshot {
+  src:     string;
+  caption: string;
+}
+
+interface Props {
+  screenshots:    Screenshot[];
+  appName:        string;
+  interactiveDemoUrl?: string;
+}
+
+const { screenshots, appName, interactiveDemoUrl } = Astro.props;
+
+// If no screenshots, show a placeholder
+const hasScreenshots = screenshots && screenshots.length > 0;
+const showDemo       = !!interactiveDemoUrl;
+---
+
+<div
+  class="flex flex-col items-center gap-6"
+  x-data={`phoneMockup(${screenshots.length})`}
+>
+  <!-- Phone frame -->
+  <div class="relative select-none" aria-label={`${appName} interactive phone preview`}>
+    <div class="phone-frame shadow-phone animate-float">
+      <div class="phone-screen">
+        {showDemo ? (
+          <!-- Interactive iframe demo -->
+          <iframe
+            src={interactiveDemoUrl}
+            title={`${appName} interactive demo`}
+            class="w-full h-full border-0"
+            loading="lazy"
+            sandbox="allow-scripts allow-same-origin"
+          ></iframe>
+        ) : hasScreenshots ? (
+          <!-- Screenshot carousel -->
+          <div
+            class="phone-carousel"
+            :style="`transform: translateX(-${current * 100}%)`"
+            @touchstart="touchStartX = $event.changedTouches[0].screenX"
+            @touchend="handleSwipe($event.changedTouches[0].screenX)"
+          >
+            {screenshots.map((s, i) => (
+              <div class="phone-slide" aria-hidden={i > 0 ? 'true' : 'false'}>
+                <img
+                  src={asset(s.src)}
+                  alt={s.caption}
+                  width="360"
+                  height="640"
+                  loading={i === 0 ? 'eager' : 'lazy'}
+                  class="w-full h-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+        ) : (
+          <!-- Placeholder screen -->
+          <div class="w-full h-full bg-obsidian-900 flex items-center justify-center">
+            <div class="text-center text-slate-600">
+              <svg class="w-12 h-12 mx-auto mb-3 opacity-30" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1"
+                  d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909M3 21h18M6.75 10.5h.008v.008H6.75V10.5z"/>
+              </svg>
+              <p class="text-xs font-mono opacity-50">Screenshots coming soon</p>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+
+    <!-- Prev / Next overlay buttons (desktop) -->
+    {hasScreenshots && (
+      <>
+        <button
+          @click="prev()"
+          x-show="screenshots > 1 && current > 0"
+          x-cloak
+          class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-7
+                 w-7 h-7 bg-obsidian-800 border border-white/[0.1] rounded-full
+                 flex items-center justify-center text-slate-400 hover:text-white
+                 hover:bg-obsidian-700 transition-all shadow-card"
+          aria-label="Previous screenshot"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5"/>
+          </svg>
+        </button>
+        <button
+          @click="next()"
+          x-show={`screenshots > 1 && current < ${screenshots.length - 1}`}
+          x-cloak
+          class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-7
+                 w-7 h-7 bg-obsidian-800 border border-white/[0.1] rounded-full
+                 flex items-center justify-center text-slate-400 hover:text-white
+                 hover:bg-obsidian-700 transition-all shadow-card"
+          aria-label="Next screenshot"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+          </svg>
+        </button>
+      </>
+    )}
+  </div>
+
+  <!-- Dots + caption -->
+  {hasScreenshots && screenshots.length > 1 && (
+    <div class="flex flex-col items-center gap-3">
+      <!-- Dot indicators -->
+      <div class="flex gap-1.5" role="tablist" aria-label="Screenshot navigation">
+        {screenshots.map((s, i) => (
+          <button
+            @click={`current = ${i}`}
+            :class={`current === ${i} ? 'w-5 bg-brand-blue' : 'w-1.5 bg-slate-700 hover:bg-slate-500'`}
+            class="h-1.5 rounded-full transition-all duration-300"
+            role="tab"
+            :aria-selected={`current === ${i}`}
+            aria-label={`Screenshot ${i + 1}: ${s.caption}`}
+          ></button>
+        ))}
+      </div>
+
+      <!-- Caption -->
+      <p
+        class="text-xs text-slate-500 text-center font-mono max-w-[220px]"
+        aria-live="polite"
+      >
+        {screenshots.map((s, i) => (
+          <span x-show={`current === ${i}`} x-cloak={i > 0}>{s.caption}</span>
+        ))}
+      </p>
+    </div>
+  )}
+</div>
+
+<script>
+  document.addEventListener('alpine:init', () => {
+    (window as any).Alpine.data('phoneMockup', (total: number) => ({
+      screenshots: total,
+      current:     0,
+      touchStartX: 0,
+
+      next() {
+        if (this.current < this.screenshots - 1) this.current++;
+      },
+      prev() {
+        if (this.current > 0) this.current--;
+      },
+      handleSwipe(endX: number) {
+        const delta = this.touchStartX - endX;
+        if (delta > 50)  this.next();
+        if (delta < -50) this.prev();
+      },
+    }));
+  });
+</script>

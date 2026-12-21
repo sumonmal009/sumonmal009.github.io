@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640">
+  <rect width="360" height="640" fill="#061822"/>
+  <rect x="0" y="0" width="360" height="56" fill="#07202E"/>
+  <text x="140" y="37" font-family="system-ui,sans-serif" font-size="18" font-weight="700" fill="#E0F4FF">Settings</text>
+  <text x="20" y="85" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="rgba(255,255,255,0.4)" letter-spacing="1">ACCOUNT</text>
+  <rect x="16" y="96" width="328" height="60" rx="10" fill="#0A2535"/>
+  <circle cx="46" cy="126" r="18" fill="#38BDF8"/>
+  <text x="46" y="131" text-anchor="middle" font-family="system-ui,sans-serif" font-size="16" font-weight="700" fill="#061822">J</text>
+  <text x="74" y="120" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#E0F4FF">j.doe@example.com</text>
+  <text x="74" y="140" font-family="system-ui,sans-serif" font-size="12" fill="#38BDF8">Pro Plan · Synced 2h ago</text>
+  <text x="20" y="182" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="rgba(255,255,255,0.4)" letter-spacing="1">ENCRYPTION</text>
+  <rect x="16" y="192" width="328" height="52" rx="10" fill="#0A2535"/>
+  <text x="36" y="218" font-family="system-ui,sans-serif" font-size="14" fill="#E0F4FF">🔒  Zero-Knowledge Encryption</text>
+  <text x="36" y="236" font-family="system-ui,sans-serif" font-size="11" fill="#10B981">Active • XChaCha20-Poly1305 • Argon2id</text>
+  <text x="20" y="276" font-family="system-ui,sans-serif" font-size="12" font-weight="600" fill="rgba(255,255,255,0.4)" letter-spacing="1">DATA &amp; PRIVACY</text>
+  <rect x="16" y="286" width="328" height="52" rx="10" fill="#0A2535"/>
+  <text x="36" y="316" font-family="system-ui,sans-serif" font-size="14" fill="#E0F4FF">Export All Notes</text>
+  <rect x="16" y="348" width="328" height="52" rx="10" fill="#0A2535"/>
+  <text x="36" y="378" font-family="system-ui,sans-serif" font-size="14" fill="#F43F5E">Delete Account &amp; All Data</text>
+  <text x="36" y="396" font-family="system-ui,sans-serif" font-size="11" fill="rgba(255,255,255,0.4)">Permanent · processed within 7 days</text>
+</svg>

@@ -1,0 +1,42 @@
+---
+interface Props {
+  tier: '100% Offline / Zero Data' | 'Local-First' | 'Cloud Sync';
+  size?: 'sm' | 'md';
+}
+
+const { tier, size = 'md' } = Astro.props;
+
+const config = {
+  '100% Offline / Zero Data': {
+    icon: `<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+             <path stroke-linecap="round" stroke-linejoin="round"
+               d="M18.364 5.636a9 9 0 010 12.728m0 0l-2.829-2.829m2.829 2.829L21 21M15.536 8.464a5 5 0 010 7.072m0 0l-2.829-2.829m-4.243 2.829a4.978 4.978 0 01-1.414-2.83m-1.414 6.364a9 9 0 01-2.167-9.238m7.824 2.167a1 1 0 111.414 1.414m-1.414-1.414L3 3"/>
+           </svg>`,
+    cls:   'tier-offline',
+    label: '100% Offline',
+  },
+  'Local-First': {
+    icon: `<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+             <path stroke-linecap="round" stroke-linejoin="round"
+               d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 01.75 12.03c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-2.431-.69-4.705-1.891-6.63A11.961 11.961 0 0112 2.714z"/>
+           </svg>`,
+    cls:   'tier-local',
+    label: 'Local-First',
+  },
+  'Cloud Sync': {
+    icon: `<svg class="w-3 h-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+             <path stroke-linecap="round" stroke-linejoin="round"
+               d="M2.25 15a4.5 4.5 0 004.5 4.5H18a3.75 3.75 0 001.332-7.257 3 3 0 00-3.758-3.848 5.25 5.25 0 00-10.233 2.33A4.502 4.502 0 002.25 15z"/>
+           </svg>`,
+    cls:   'tier-cloud',
+    label: 'Cloud Sync',
+  },
+} as const;
+
+const { icon, cls, label } = config[tier];
+---
+
+<span class={cls} title={`Privacy tier: ${tier}`}>
+  <Fragment set:html={icon} />
+  {label}
+</span>

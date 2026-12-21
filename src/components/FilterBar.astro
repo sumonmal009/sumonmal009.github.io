@@ -1,0 +1,252 @@
+---
+/**
+ * FilterBar — instant client-side search + category + status filtering.
+ * App data is embedded as JSON so filtering works with zero server calls.
+ */
+
+interface AppSummary {
+  id:          string;
+  title:       string;
+  tagline:     string;
+  icon:        string;
+  category:    string;
+  status:      string;
+  privacyTier: string;
+  playStoreUrl: string;
+  version:     string;
+}
+
+interface Props {
+  apps:  AppSummary[];
+  total: number;
+}
+
+const { apps, total } = Astro.props;
+
+const categories = ['Utilities', 'Productivity', 'Privacy', 'Finance', 'Media', 'Security', 'Tools', 'Lifestyle'];
+
+const base = import.meta.env.BASE_URL;
+---
+
+<!-- Alpine data: inject app JSON statically, filter client-side -->
+<div
+  x-data={`appFilter(${JSON.stringify(apps)}, '${base}')`}
+  class="w-full"
+>
+  <!-- Search + status row -->
+  <div class="flex flex-col sm:flex-row gap-3 mb-5">
+    <!-- Search input -->
+    <div class="relative flex-1">
+      <div class="absolute inset-y-0 left-0 flex items-center pl-3.5 pointer-events-none text-slate-500">
+        <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/>
+        </svg>
+      </div>
+      <input
+        type="search"
+        x-model="search"
+        placeholder="Search apps by name or keyword…"
+        class="w-full pl-10 pr-4 py-2.5 bg-obsidian-800 border border-white/[0.08]
+               text-slate-200 placeholder-slate-600 rounded-xl text-sm
+               focus:outline-none focus:ring-1 focus:ring-brand-blue/50 focus:border-brand-blue/50
+               transition-all"
+        aria-label="Search apps"
+      />
+    </div>
+
+    <!-- Status filter -->
+    <div class="flex gap-1.5">
+      {(['all', 'published', 'beta', 'coming-soon'] as const).map(s => (
+        <button
+          @click={`activeStatus = '${s}'`}
+          :class={`activeStatus === '${s}' ? 'bg-brand-blue text-white border-brand-blue' : ''`}
+          class="px-3 py-2 text-xs font-semibold rounded-xl border border-white/[0.08]
+                 bg-obsidian-800 text-slate-400 hover:text-slate-200 hover:border-white/20
+                 transition-all capitalize whitespace-nowrap"
+          aria-pressed="false"
+        >
+          {{all: 'All', published: 'Live', beta: 'Beta', 'coming-soon': 'Soon'}[s]}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <!-- Category pills (horizontal scroll on mobile) -->
+  <div class="flex gap-2 overflow-x-auto pb-2 mb-6 scroll-smooth -mx-1 px-1
+              [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+       role="group" aria-label="Filter by category">
+    <button
+      @click="activeCategory = 'all'"
+      :class="activeCategory === 'all' ? 'bg-brand-blue text-white border-brand-blue' : ''"
+      class="flex-shrink-0 px-4 py-1.5 text-xs font-semibold rounded-full border border-white/[0.08]
+             bg-obsidian-800 text-slate-400 hover:text-slate-200 hover:border-white/20 transition-all"
+      aria-pressed="false"
+    >
+      All Apps
+    </button>
+    {categories.map(cat => (
+      <button
+        @click={`activeCategory = '${cat}'`}
+        :class={`activeCategory === '${cat}' ? 'bg-brand-blue text-white border-brand-blue' : ''`}
+        class="flex-shrink-0 px-4 py-1.5 text-xs font-semibold rounded-full border border-white/[0.08]
+               bg-obsidian-800 text-slate-400 hover:text-slate-200 hover:border-white/20 transition-all"
+        aria-pressed="false"
+      >
+        {cat}
+      </button>
+    ))}
+  </div>
+
+  <!-- Results count -->
+  <p class="text-xs text-slate-600 mb-5 font-mono" aria-live="polite">
+    Showing <span class="text-brand-blue font-semibold" x-text="filteredApps.length"></span>
+    of <span x-text="apps.length"></span> apps
+  </p>
+
+  <!-- App grid -->
+  <div
+    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+    role="list"
+    aria-label="App showcase grid"
+  >
+    <template x-for="app in filteredApps" :key="app.id">
+      <article
+        class="group relative glass-card p-5 flex flex-col gap-4
+               hover:shadow-card-hover hover:border-brand-blue/20
+               transition-all duration-300 hover:-translate-y-0.5"
+        role="listitem"
+      >
+        <!-- Header -->
+        <div class="flex items-start gap-3.5">
+          <a
+            :href="appUrl(app.id)"
+            class="flex-shrink-0 w-14 h-14 rounded-2xl overflow-hidden
+                   bg-obsidian-700 border border-white/[0.08]
+                   transition-transform group-hover:scale-105"
+          >
+            <img
+              :src="app.icon"
+              :alt="app.title + ' icon'"
+              width="56"
+              height="56"
+              loading="lazy"
+              class="w-full h-full object-cover"
+            />
+          </a>
+          <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-1.5 mb-1">
+              <!-- Status badge -->
+              <span
+                :class="{
+                  'status-published':  app.status === 'published',
+                  'status-beta':       app.status === 'beta',
+                  'status-coming-soon': app.status === 'coming-soon',
+                }"
+                class="badge text-[10px]"
+                x-text="{'published':'Live','beta':'Beta','coming-soon':'Soon'}[app.status]"
+              ></span>
+              <!-- Version -->
+              <span
+                x-show="app.version"
+                x-text="'v' + app.version"
+                class="text-[10px] font-mono text-slate-600 bg-obsidian-700 px-1.5 py-0.5 rounded"
+              ></span>
+            </div>
+            <a :href="appUrl(app.id)" class="block hover:underline underline-offset-2">
+              <h3 class="font-semibold text-slate-100 text-sm leading-tight truncate" x-text="app.title"></h3>
+            </a>
+            <span class="text-[11px] text-slate-600 uppercase tracking-wider font-semibold" x-text="app.category"></span>
+          </div>
+        </div>
+
+        <!-- Tagline -->
+        <p class="text-sm text-slate-400 leading-relaxed line-clamp-2 flex-1" x-text="app.tagline"></p>
+
+        <!-- Privacy badge -->
+        <div>
+          <span
+            :class="{
+              'tier-offline': app.privacyTier === '100% Offline / Zero Data',
+              'tier-local':   app.privacyTier === 'Local-First',
+              'tier-cloud':   app.privacyTier === 'Cloud Sync',
+            }"
+            class="badge"
+            x-text="{'100% Offline / Zero Data':'100% Offline','Local-First':'Local-First','Cloud Sync':'Cloud Sync'}[app.privacyTier]"
+          ></span>
+        </div>
+
+        <!-- Action links -->
+        <div class="flex items-center gap-2 pt-2 border-t border-white/[0.05]">
+          <a
+            :href="appUrl(app.id)"
+            class="flex-1 text-center text-xs font-semibold text-brand-blue
+                   hover:bg-brand-blue/10 py-1.5 px-2 rounded-lg transition-colors"
+          >
+            Demo & Details
+          </a>
+          <a
+            :href="appUrl(app.id) + '/privacy'"
+            class="text-xs font-semibold text-slate-500
+                   hover:bg-white/[0.05] hover:text-slate-300 py-1.5 px-2 rounded-lg transition-colors"
+          >
+            Privacy
+          </a>
+          <a
+            x-show="app.status === 'published'"
+            :href="app.playStoreUrl"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-xs font-semibold text-slate-500
+                   hover:bg-brand-green/10 hover:text-brand-green py-1.5 px-2 rounded-lg transition-colors"
+          >
+            Play ↗
+          </a>
+        </div>
+      </article>
+    </template>
+  </div>
+
+  <!-- Empty state -->
+  <div x-show="filteredApps.length === 0" x-cloak class="text-center py-24">
+    <div class="text-5xl mb-4">🔍</div>
+    <p class="text-slate-400 text-lg font-medium mb-2">No apps match your search</p>
+    <p class="text-slate-600 text-sm mb-6">Try a different keyword or clear the category filter.</p>
+    <button
+      @click="search = ''; activeCategory = 'all'; activeStatus = 'all'"
+      class="btn-secondary text-sm"
+    >
+      Clear filters
+    </button>
+  </div>
+</div>
+
+<!-- Alpine data function -->
+<script>
+  document.addEventListener('alpine:init', () => {
+    (window as any).Alpine.data('appFilter', (apps: any[], base: string) => ({
+      apps,
+      search:         '',
+      activeCategory: 'all',
+      activeStatus:   'all',
+
+      get filteredApps() {
+        const q = this.search.toLowerCase().trim();
+        return this.apps.filter((app: any) => {
+          const matchSearch   = !q ||
+            app.title.toLowerCase().includes(q) ||
+            app.tagline.toLowerCase().includes(q) ||
+            app.category.toLowerCase().includes(q);
+          const matchCategory = this.activeCategory === 'all' ||
+            app.category === this.activeCategory;
+          const matchStatus   = this.activeStatus === 'all' ||
+            app.status === this.activeStatus;
+          return matchSearch && matchCategory && matchStatus;
+        });
+      },
+
+      appUrl(id: string) {
+        return (base + 'apps/' + id).replace(/\/\//g, '/');
+      },
+    }));
+  });
+</script>

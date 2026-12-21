@@ -1,0 +1,159 @@
+---
+/**
+ * PermissionInspector — visual, interactive permission badge list.
+ * Shows each Android permission, its purpose, and whether it's optional.
+ * Color-coded: dangerous = rose, normal = blue, optional = slate.
+ */
+
+interface Permission {
+  name:       string;
+  purpose:    string;
+  isOptional: boolean;
+}
+
+interface Props {
+  permissions:  Permission[];
+  appName:      string;
+  hasUserAccounts: boolean;
+  privacyTier: string;
+}
+
+const { permissions, appName, hasUserAccounts, privacyTier } = Astro.props;
+
+// Permission name → risk level classification
+const dangerousPermissions = new Set([
+  'android.permission.READ_CONTACTS',
+  'android.permission.WRITE_CONTACTS',
+  'android.permission.READ_CALL_LOG',
+  'android.permission.CAMERA',
+  'android.permission.RECORD_AUDIO',
+  'android.permission.READ_EXTERNAL_STORAGE',
+  'android.permission.WRITE_EXTERNAL_STORAGE',
+  'android.permission.ACCESS_FINE_LOCATION',
+  'android.permission.ACCESS_COARSE_LOCATION',
+  'android.permission.READ_SMS',
+  'android.permission.SEND_SMS',
+]);
+
+function getPermissionBadgeClass(name: string, isOptional: boolean) {
+  if (isOptional) return 'bg-slate-700/40 text-slate-400 border border-slate-700/50';
+  if (dangerousPermissions.has(name)) return 'bg-rose-500/10 text-rose-400 border border-rose-500/20';
+  return 'bg-brand-blue/10 text-brand-blue border border-brand-blue/20';
+}
+
+// Extract the short permission name (after last dot)
+function shortName(name: string) {
+  const parts = name.split('.');
+  return parts[parts.length - 1];
+}
+---
+
+<div class="space-y-4">
+  <!-- Header summary -->
+  <div class="glass-card p-4 flex items-start gap-3">
+    <!-- Big privacy tier indicator -->
+    <div class="w-10 h-10 rounded-xl flex-shrink-0 flex items-center justify-center
+                bg-brand-green/10 border border-brand-green/20">
+      <svg class="w-5 h-5 text-brand-green" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round"
+          d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.955 11.955 0 01.75 12.03c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-2.431-.69-4.705-1.891-6.63A11.961 11.961 0 0112 2.714z"/>
+      </svg>
+    </div>
+    <div>
+      <p class="text-sm font-semibold text-slate-200">{appName} — Data Safety</p>
+      <p class="text-xs text-slate-500 mt-0.5">
+        Privacy tier: <span class="text-brand-green font-mono">{privacyTier}</span>
+        {!hasUserAccounts && <span class="ml-2 text-emerald-400">· No user accounts</span>}
+        {hasUserAccounts && <span class="ml-2 text-sky-400">· Has user accounts</span>}
+      </p>
+    </div>
+  </div>
+
+  <!-- Zero-permission declaration -->
+  {permissions.length === 0 ? (
+    <div class="glass-card p-5 border border-brand-green/20 bg-brand-green/[0.03]">
+      <div class="flex items-center gap-3 mb-2">
+        <svg class="w-5 h-5 text-brand-green flex-shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z"/>
+        </svg>
+        <span class="text-sm font-semibold text-brand-green">Zero Runtime Permissions Required</span>
+      </div>
+      <p class="text-sm text-slate-500 leading-relaxed">
+        {appName} requests <strong class="text-slate-400">no dangerous or special Android permissions</strong>.
+        The app does not access your contacts, location, camera, microphone, files, or any sensitive system resource.
+        It operates entirely within its own sandboxed storage.
+      </p>
+    </div>
+  ) : (
+    <!-- Permission list -->
+    <div class="space-y-2">
+      {permissions.map(p => (
+        <div
+          class="glass-card p-4 group"
+          x-data="{ expanded: false }"
+        >
+          <button
+            @click="expanded = !expanded"
+            class="w-full flex items-start gap-3 text-left"
+            :aria-expanded="expanded"
+          >
+            <!-- Permission name badge -->
+            <span class={`badge text-[10px] flex-shrink-0 mt-0.5 font-mono ${getPermissionBadgeClass(p.name, p.isOptional)}`}>
+              {shortName(p.name)}
+            </span>
+
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <code class="text-xs text-slate-400 font-mono truncate">{p.name}</code>
+                {p.isOptional && (
+                  <span class="text-[10px] text-slate-600 bg-slate-800 px-1.5 py-0.5 rounded font-mono">optional</span>
+                )}
+              </div>
+            </div>
+
+            <!-- Expand chevron -->
+            <svg
+              :class="expanded ? 'rotate-180' : ''"
+              class="w-4 h-4 text-slate-600 flex-shrink-0 transition-transform mt-0.5"
+              fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"
+            >
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+            </svg>
+          </button>
+
+          <!-- Expanded purpose -->
+          <div
+            x-show="expanded"
+            x-transition:enter="transition ease-out duration-150"
+            x-transition:enter-start="opacity-0 -translate-y-1"
+            x-transition:enter-end="opacity-100 translate-y-0"
+            class="mt-3 pl-4 border-l-2 border-white/[0.06]"
+          >
+            <p class="text-xs text-slate-400 leading-relaxed">{p.purpose}</p>
+            {p.isOptional && (
+              <p class="text-xs text-slate-600 mt-1 italic">
+                This permission is optional — you may deny it and the app remains functional.
+              </p>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  )}
+
+  <!-- Legend -->
+  <div class="flex flex-wrap gap-3 text-[10px] font-mono text-slate-600">
+    <span class="flex items-center gap-1">
+      <span class="w-2 h-2 rounded-full bg-brand-blue inline-block"></span>
+      Required
+    </span>
+    <span class="flex items-center gap-1">
+      <span class="w-2 h-2 rounded-full bg-rose-500 inline-block"></span>
+      Sensitive (required)
+    </span>
+    <span class="flex items-center gap-1">
+      <span class="w-2 h-2 rounded-full bg-slate-500 inline-block"></span>
+      Optional
+    </span>
+  </div>
+</div>

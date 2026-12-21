@@ -1,0 +1,170 @@
+---
+import siteConfig from '@data/siteConfig.json';
+import { pageUrl } from '@utils/url';
+
+const navLinks = [
+  { href: pageUrl(''),        label: 'Apps' },
+  { href: pageUrl('privacy'), label: 'Privacy' },
+  { href: pageUrl('support'), label: 'Support' },
+  { href: pageUrl('testers'), label: 'Testers' },
+];
+---
+
+<header
+  class="sticky top-0 z-50 w-full border-b"
+  style="background: var(--bg-nav); border-color: var(--border-color); backdrop-filter: blur(16px);"
+  x-data="mobileMenu()"
+>
+  <nav class="section-container" aria-label="Main navigation">
+    <div class="flex h-16 items-center justify-between gap-6">
+
+      <!-- ── Brand logo ───────────────────────────────────────────────── -->
+      <a
+        href={pageUrl('')}
+        class="flex items-center gap-2.5 group"
+        aria-label="Pro+ Developers Lab — Home"
+      >
+        <!-- Shield + Plus logo mark -->
+        <div class="relative w-8 h-8 flex-shrink-0">
+          <div class="w-8 h-8 bg-gradient-to-br from-brand-blue to-brand-purple rounded-xl flex items-center justify-center transition-shadow group-hover:shadow-[0_0_20px_var(--accent-glow)]">
+            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 2.714a11.961 11.961 0 00-8.25 3.316A11.955 11.955 0 00.75 12.03c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-2.431-.69-4.705-1.891-6.63A11.961 11.961 0 0012 2.714z"/>
+            </svg>
+          </div>
+          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-brand-green rounded-full border-2 border-obsidian-950 animate-pulse-soft" aria-hidden="true"></span>
+        </div>
+
+        <div class="hidden sm:block">
+          <span class="text-sm font-bold leading-tight block" style="color: var(--text-1)">Pro+ Developers Lab</span>
+          <span class="text-[10px] leading-none tracking-wide font-mono" style="color: var(--text-3)">Trusted Apps • 100% Privacy</span>
+        </div>
+      </a>
+
+      <!-- ── Desktop nav links ────────────────────────────────────────── -->
+      <div class="hidden md:flex items-center gap-1" role="list">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            role="listitem"
+            class="px-3.5 py-2 text-sm font-medium rounded-lg transition-all duration-150"
+            style="color: var(--text-2);"
+            onmouseover="this.style.color='var(--text-1)'; this.style.background='var(--bg-elevated)'"
+            onmouseout="this.style.color='var(--text-2)'; this.style.background=''"
+          >
+            {link.label}
+          </a>
+        ))}
+      </div>
+
+      <!-- ── Desktop right actions ─────────────────────────────────────── -->
+      <div class="hidden md:flex items-center gap-3">
+        <!-- Theme toggle — reads/writes $store.theme (global, shared across page) -->
+        <button
+          @click="$store.theme.toggle()"
+          :aria-label="$store.theme.dark ? 'Switch to light mode' : 'Switch to dark mode'"
+          :title="$store.theme.dark ? 'Switch to light mode' : 'Switch to dark mode'"
+          class="w-9 h-9 flex items-center justify-center rounded-lg text-slate-400
+                 hover:text-slate-200 hover:bg-white/[0.06] transition-all duration-150"
+        >
+          <!-- Sun (shown in dark mode → click to go light) -->
+          <svg x-show="$store.theme.dark" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"/>
+            <path stroke-linecap="round" d="M12 2v2m0 16v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M2 12h2m16 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+          <!-- Moon (shown in light mode → click to go dark) -->
+          <svg x-show="!$store.theme.dark" x-cloak class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+          </svg>
+        </button>
+
+        <!-- Play Store CTA -->
+        <a
+          href={siteConfig.playStoreDeveloperUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn-secondary text-sm py-2 px-4"
+          aria-label="View all apps on Google Play Store (opens in new tab)"
+        >
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M3.18 23.76a2 2 0 002.24-.38l12.36-7.14-3.3-3.3L3.18 23.76zM.6 1.08A2 2 0 000 2.52v18.96a2 2 0 00.6 1.44l.06.06L10.62 12.9l-.06-.06L.6 1.08zM23.4 10.44l-2.52-1.44-3.6 2.08 3.6 3.6 2.52-1.44a2 2 0 000-2.8zM5.42.62L14.49 9.7l-3.3 3.3L5.42.62z"/>
+          </svg>
+          Google Play
+        </a>
+      </div>
+
+      <!-- ── Mobile menu button ────────────────────────────────────────── -->
+      <button
+        @click="toggle()"
+        :aria-expanded="open.toString()"
+        aria-controls="mobile-menu"
+        class="md:hidden w-9 h-9 flex items-center justify-center rounded-lg
+               text-slate-400 hover:text-slate-200 hover:bg-white/[0.06] transition-all"
+        aria-label="Toggle navigation menu"
+      >
+        <!-- Hamburger / Close icon -->
+        <svg x-show="!open" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+        <svg x-show="open" x-cloak class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
+
+    </div>
+
+    <!-- ── Mobile menu ──────────────────────────────────────────────────── -->
+    <div
+      id="mobile-menu"
+      x-show="open"
+      x-cloak
+      x-transition:enter="transition ease-out duration-150"
+      x-transition:enter-start="opacity-0 -translate-y-2"
+      x-transition:enter-end="opacity-100 translate-y-0"
+      x-transition:leave="transition ease-in duration-100"
+      x-transition:leave-start="opacity-100 translate-y-0"
+      x-transition:leave-end="opacity-0 -translate-y-2"
+      class="md:hidden pb-4 border-t border-white/[0.06] mt-2 pt-3"
+    >
+      <div class="flex flex-col gap-1">
+        {navLinks.map(link => (
+          <a
+            href={link.href}
+            @click="close()"
+            class="px-3 py-2.5 text-sm font-medium text-slate-300 hover:text-white
+                   hover:bg-white/[0.05] rounded-lg transition-all"
+          >
+            {link.label}
+          </a>
+        ))}
+
+        <div class="mt-2 pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2">
+          <a
+            href={siteConfig.playStoreDeveloperUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-secondary text-sm py-2 px-4 flex-1 justify-center"
+          >
+            Google Play
+          </a>
+          <!-- Mobile theme toggle -->
+          <button
+            @click="$store.theme.toggle()"
+            :aria-label="$store.theme.dark ? 'Switch to light mode' : 'Switch to dark mode'"
+            class="w-10 h-10 flex items-center justify-center rounded-lg text-slate-400
+                   hover:text-slate-200 hover:bg-white/[0.06] transition-all"
+          >
+            <svg x-show="$store.theme.dark" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="4"/>
+              <path stroke-linecap="round" d="M12 2v2m0 16v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M2 12h2m16 0h2"/>
+            </svg>
+            <svg x-show="!$store.theme.dark" x-cloak class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" d="M21.752 15.002A9.72 9.72 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </nav>
+</header>
