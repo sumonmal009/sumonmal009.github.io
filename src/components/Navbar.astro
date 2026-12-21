@@ -1,6 +1,6 @@
 ---
 import siteConfig from '@data/siteConfig.json';
-import { pageUrl } from '@utils/url';
+import { pageUrl, asset } from '@utils/url';
 
 const navLinks = [
   { href: pageUrl(''),        label: 'Apps' },
@@ -21,23 +21,31 @@ const navLinks = [
       <!-- ── Brand logo ───────────────────────────────────────────────── -->
       <a
         href={pageUrl('')}
-        class="flex items-center gap-2.5 group"
+        class="flex items-center gap-3 group flex-shrink-0"
         aria-label="Pro+ Developers Lab — Home"
       >
-        <!-- Shield + Plus logo mark -->
-        <div class="relative w-8 h-8 flex-shrink-0">
-          <div class="w-8 h-8 bg-gradient-to-br from-brand-blue to-brand-purple rounded-xl flex items-center justify-center transition-shadow group-hover:shadow-[0_0_20px_var(--accent-glow)]">
-            <svg class="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M12 2.714a11.961 11.961 0 00-8.25 3.316A11.955 11.955 0 00.75 12.03c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-2.431-.69-4.705-1.891-6.63A11.961 11.961 0 0012 2.714z"/>
-            </svg>
-          </div>
-          <span class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-brand-green rounded-full border-2 border-obsidian-950 animate-pulse-soft" aria-hidden="true"></span>
+        <!-- Phoenix mark (top crop of logo — just the bird) -->
+        <div class="rounded-xl overflow-hidden flex-shrink-0 ring-1 transition-all duration-200
+                    group-hover:ring-[#C9922A]/40"
+             style="background:#0A0E2A; ring-color: transparent;">
+          <img
+            src={asset('/images/logo-mark.webp')}
+            alt="Pro+ Developers Lab phoenix logo"
+            width="84"
+            height="36"
+            loading="eager"
+            class="h-9 w-auto block"
+          />
         </div>
 
-        <div class="hidden sm:block">
-          <span class="text-sm font-bold leading-tight block" style="color: var(--text-1)">Pro+ Developers Lab</span>
-          <span class="text-[10px] leading-none tracking-wide font-mono" style="color: var(--text-3)">Trusted Apps • 100% Privacy</span>
+        <!-- Wordmark (shown beside the phoenix on desktop) -->
+        <div class="hidden md:block leading-tight">
+          <span class="block text-sm font-bold tracking-tight" style="color: var(--text-1)">
+            Pro+ Developers Lab
+          </span>
+          <span class="block text-[10px] font-mono tracking-wide" style="color: var(--text-3)">
+            Trusted Apps • 100% Privacy
+          </span>
         </div>
       </a>
 

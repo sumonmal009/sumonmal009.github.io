@@ -1,6 +1,6 @@
 ---
 import siteConfig from '@data/siteConfig.json';
-import { pageUrl } from '@utils/url';
+import { pageUrl, asset } from '@utils/url';
 
 const year = new Date().getFullYear();
 ---
@@ -14,13 +14,18 @@ const year = new Date().getFullYear();
       <!-- Brand block -->
       <div class="col-span-1 md:col-span-1">
         <div class="flex items-center gap-2 mb-4">
-          <div class="w-8 h-8 bg-gradient-brand rounded-lg flex items-center justify-center">
-            <svg class="w-4.5 h-4.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round"
-                d="M12 2.714a11.961 11.961 0 00-8.25 3.316A11.955 11.955 0 00.75 12.03c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-2.431-.69-4.705-1.891-6.63A11.961 11.961 0 0012 2.714z"/>
-            </svg>
+          <div class="rounded-xl overflow-hidden flex-shrink-0"
+               style="background:#0A0E2A;">
+            <img
+              src={asset('/images/logo-mark.webp')}
+              alt="Pro+ Developers Lab logo"
+              width="84"
+              height="36"
+              loading="lazy"
+              class="h-8 w-auto block"
+            />
           </div>
-          <span class="font-bold text-white text-sm">{siteConfig.brandTitle}</span>
+          <span class="font-bold text-sm" style="color: var(--text-1)">{siteConfig.brandTitle}</span>
         </div>
         <p class="text-sm text-slate-500 leading-relaxed mb-4">
           Building privacy-first Android apps that keep your data where it belongs — on your device.

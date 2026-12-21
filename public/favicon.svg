@@ -1,12 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#4F7FFF"/>
-      <stop offset="100%" stop-color="#7C3AED"/>
+    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
+      <stop offset="0%"   stop-color="#1A2A6C"/>
+      <stop offset="100%" stop-color="#0A0E2A"/>
+    </radialGradient>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#F5D080"/>
+      <stop offset="50%"  stop-color="#C9922A"/>
+      <stop offset="100%" stop-color="#A06A10"/>
+    </linearGradient>
+    <linearGradient id="gold2" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%"   stop-color="#A06A10"/>
+      <stop offset="100%" stop-color="#F5D080"/>
     </linearGradient>
   </defs>
-  <rect width="32" height="32" rx="8" fill="url(#g)"/>
-  <path d="M16 4a12 12 0 00-8.25 3.316A12 12 0 004.75 14.03c0 5.592 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-2.431-.69-4.705-1.891-6.63A12 12 0 0016 4z"
-    fill="none" stroke="white" stroke-width="2" stroke-linejoin="round"/>
-  <path d="M13 14l2.25 2.25L19 10.75" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Background -->
+  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+
+  <!-- Phoenix body — stylised for 64px -->
+  <!-- Left wing -->
+  <path d="M6 36 C8 28, 14 22, 20 24 C16 30, 15 34, 18 38 Z"
+        fill="url(#gold)" opacity="0.9"/>
+  <path d="M6 32 C10 24, 18 18, 24 20 C20 27, 18 32, 20 36 Z"
+        fill="url(#gold2)" opacity="0.85"/>
+  <path d="M8 28 C13 20, 22 15, 26 18 C22 25, 20 30, 22 34 Z"
+        fill="url(#gold)" opacity="0.7"/>
+
+  <!-- Right wing -->
+  <path d="M58 36 C56 28, 50 22, 44 24 C48 30, 49 34, 46 38 Z"
+        fill="url(#gold)" opacity="0.9"/>
+  <path d="M58 32 C54 24, 46 18, 40 20 C44 27, 46 32, 44 36 Z"
+        fill="url(#gold2)" opacity="0.85"/>
+  <path d="M56 28 C51 20, 42 15, 38 18 C42 25, 44 30, 42 34 Z"
+        fill="url(#gold)" opacity="0.7"/>
+
+  <!-- Phoenix body -->
+  <ellipse cx="32" cy="30" rx="8" ry="11" fill="url(#gold)"/>
+
+  <!-- Neck & head -->
+  <ellipse cx="32" cy="20" rx="5" ry="6" fill="url(#gold2)"/>
+  <ellipse cx="32" cy="14" rx="4" ry="4" fill="url(#gold)"/>
+
+  <!-- Beak -->
+  <path d="M32 11 L35 14 L32 15 Z" fill="#C9922A"/>
+
+  <!-- Tail feathers -->
+  <path d="M28 40 C24 46, 20 52, 16 56 C22 54, 28 50, 32 44 Z"
+        fill="url(#gold)" opacity="0.8"/>
+  <path d="M32 42 C30 50, 28 56, 26 60 C30 56, 34 52, 34 44 Z"
+        fill="url(#gold2)" opacity="0.9"/>
+  <path d="M36 40 C40 46, 44 52, 48 56 C42 54, 36 50, 32 44 Z"
+        fill="url(#gold)" opacity="0.8"/>
+
+  <!-- Shine on body -->
+  <ellipse cx="29" cy="26" rx="2" ry="3" fill="#F5D080" opacity="0.6"/>
 </svg>
