@@ -105,13 +105,17 @@ const resolvedOg   = new URL(ogImage, Astro.site).href;
 
   <Footer />
 
-  <!-- ── Alpine.js: bundled via npm (tree-shaken, no CDN dependency) ───── -->
+  <!-- ── Alpine.js ──────────────────────────────────────────────────────── -->
   <script>
     import Alpine from 'alpinejs';
 
+    // ALL Alpine.data and Alpine.store registrations MUST happen before
+    // Alpine.start() so they're available when Alpine processes the DOM.
+    // Component-level <script> tags run after Alpine.start() due to Astro's
+    // bundling order — registering here is the only safe approach.
     document.addEventListener('alpine:init', () => {
 
-      // ── Global theme store — single source of truth shared by all components
+      // ── Global theme store (shared by all toggle buttons on the page) ──
       (window as any).Alpine.store('theme', {
         dark: localStorage.getItem('theme') !== 'light',
         toggle() {
@@ -121,17 +125,66 @@ const resolvedOg   = new URL(ogImage, Astro.site).href;
         },
       });
 
-      // Mobile menu
+      // ── Navbar mobile menu ─────────────────────────────────────────────
       (window as any).Alpine.data('mobileMenu', () => ({
-        open: false,
+        open:   false,
         toggle() { this.open = !this.open; },
         close()  { this.open = false; },
       }));
 
-      // FAQ accordion item
+      // ── Support page FAQ accordion ─────────────────────────────────────
       (window as any).Alpine.data('faqItem', () => ({
-        open: false,
+        open:   false,
         toggle() { this.open = !this.open; },
+      }));
+
+      // ── Permission inspector expand/collapse ───────────────────────────
+      (window as any).Alpine.data('permItem', () => ({
+        expanded: false,
+        toggle()  { this.expanded = !this.expanded; },
+      }));
+
+      // ── Interactive phone mockup carousel ─────────────────────────────
+      // Used in InteractivePhoneMockup.astro via x-data="phoneMockup(N)"
+      (window as any).Alpine.data('phoneMockup', (total: number) => ({
+        screenshots: total,
+        current:     0,
+        touchStartX: 0,
+        next() { if (this.current < this.screenshots - 1) this.current++; },
+        prev() { if (this.current > 0) this.current--; },
+        handleSwipe(endX: number) {
+          const delta = this.touchStartX - endX;
+          if (delta >  50) this.next();
+          if (delta < -50) this.prev();
+        },
+      }));
+
+      // ── Homepage app search + category filter ─────────────────────────
+      // Used in FilterBar.astro via x-data="appFilter([...], '/')"
+      (window as any).Alpine.data('appFilter', (apps: any[], base: string) => ({
+        apps,
+        search:         '',
+        activeCategory: 'all',
+        activeStatus:   'all',
+
+        get filteredApps() {
+          const q = this.search.toLowerCase().trim();
+          return (this.apps as any[]).filter((app: any) => {
+            const matchSearch   = !q ||
+              app.title.toLowerCase().includes(q) ||
+              app.tagline.toLowerCase().includes(q) ||
+              app.category.toLowerCase().includes(q);
+            const matchCategory = this.activeCategory === 'all' ||
+              app.category === this.activeCategory;
+            const matchStatus   = this.activeStatus === 'all' ||
+              app.status === this.activeStatus;
+            return matchSearch && matchCategory && matchStatus;
+          });
+        },
+
+        appUrl(id: string) {
+          return (base + 'apps/' + id).replace(/\/\//g, '/');
+        },
       }));
 
     });

@@ -221,32 +221,4 @@ const base = import.meta.env.BASE_URL;
 </div>
 
 <!-- Alpine data function -->
-<script>
-  document.addEventListener('alpine:init', () => {
-    (window as any).Alpine.data('appFilter', (apps: any[], base: string) => ({
-      apps,
-      search:         '',
-      activeCategory: 'all',
-      activeStatus:   'all',
-
-      get filteredApps() {
-        const q = this.search.toLowerCase().trim();
-        return this.apps.filter((app: any) => {
-          const matchSearch   = !q ||
-            app.title.toLowerCase().includes(q) ||
-            app.tagline.toLowerCase().includes(q) ||
-            app.category.toLowerCase().includes(q);
-          const matchCategory = this.activeCategory === 'all' ||
-            app.category === this.activeCategory;
-          const matchStatus   = this.activeStatus === 'all' ||
-            app.status === this.activeStatus;
-          return matchSearch && matchCategory && matchStatus;
-        });
-      },
-
-      appUrl(id: string) {
-        return (base + 'apps/' + id).replace(/\/\//g, '/');
-      },
-    }));
-  });
-</script>
+<!-- appFilter is registered in BaseLayout.astro before Alpine.start() -->

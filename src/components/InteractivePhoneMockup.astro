@@ -142,24 +142,4 @@ const showDemo       = !!interactiveDemoUrl;
   )}
 </div>
 
-<script>
-  document.addEventListener('alpine:init', () => {
-    (window as any).Alpine.data('phoneMockup', (total: number) => ({
-      screenshots: total,
-      current:     0,
-      touchStartX: 0,
-
-      next() {
-        if (this.current < this.screenshots - 1) this.current++;
-      },
-      prev() {
-        if (this.current > 0) this.current--;
-      },
-      handleSwipe(endX: number) {
-        const delta = this.touchStartX - endX;
-        if (delta > 50)  this.next();
-        if (delta < -50) this.prev();
-      },
-    }));
-  });
-</script>
+<!-- phoneMockup is registered in BaseLayout.astro before Alpine.start() -->

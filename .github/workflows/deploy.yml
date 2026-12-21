@@ -3,15 +3,13 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
-  workflow_dispatch:   # Allow manual runs from Actions tab
+  workflow_dispatch:
 
-# Grant GITHUB_TOKEN the permissions required to make a Pages deployment
 permissions:
   contents: read
   pages: write
   id-token: write
 
-# Allow only one concurrent deployment
 concurrency:
   group: "pages"
   cancel-in-progress: false
@@ -35,12 +33,12 @@ jobs:
       - name: Build with Astro
         run: npm run build
         env:
-          # Auto-detects deployment target:
-          #   - User/Org repo (username.github.io) → serves from root, no BASE_PATH
-          #   - Project repo (username.github.io/repo-name) → BASE_PATH auto-set to /repo-name
-          # Override either variable in repo Settings → Secrets and variables → Variables
           SITE_URL:  ${{ vars.SITE_URL || 'https://sumonmal009.github.io' }}
           BASE_PATH: ${{ vars.BASE_PATH || (endsWith(github.repository, format('/{0}.github.io', github.repository_owner)) && '' || format('/{0}', github.event.repository.name)) }}
+
+      # Ensure .nojekyll is present so GitHub Pages never strips _astro/ assets
+      - name: Ensure .nojekyll
+        run: touch ./dist/.nojekyll
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
