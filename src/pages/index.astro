@@ -42,27 +42,19 @@ const base = import.meta.env.BASE_URL;
   ═══════════════════════════════════════════════════════════════════════ -->
   <section class="relative overflow-hidden pb-20 md:pb-28">
 
-    <!-- ── Full-width logo banner ────────────────────────────────────── -->
+    <!-- ── Full-width banner ─────────────────────────────────────────── -->
     <div class="w-full relative">
-      <!-- The logo image at full section width -->
       <img
-        src={asset('/images/logo.webp')}
+        src={asset('/images/banner.webp')}
         alt="Pro+ Developers Lab — Trusted Apps, 100% Privacy"
-        width="1100"
-        height="766"
+        width="2000"
+        height="849"
         loading="eager"
         class="w-full h-auto block"
-        style="max-height: 520px; object-fit: cover; object-position: center 20%;"
       />
-      <!-- Gradient fade into page background at the bottom -->
-      <div class="absolute inset-x-0 bottom-0 h-32 pointer-events-none"
-           style="background: linear-gradient(to bottom, transparent, var(--bg-page));">
-      </div>
-      <!-- Subtle left/right edge fade -->
-      <div class="absolute inset-y-0 left-0 w-16 pointer-events-none hidden md:block"
-           style="background: linear-gradient(to right, var(--bg-page), transparent);"></div>
-      <div class="absolute inset-y-0 right-0 w-16 pointer-events-none hidden md:block"
-           style="background: linear-gradient(to left, var(--bg-page), transparent);"></div>
+      <!-- Bottom fade into page background -->
+      <div class="absolute inset-x-0 bottom-0 h-28 pointer-events-none"
+           style="background: linear-gradient(to bottom, transparent, var(--bg-page));"></div>
     </div>
 
     <!-- Background glow blobs -->
