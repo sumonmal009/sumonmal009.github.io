@@ -33,10 +33,10 @@ jobs:
       - name: Build with Astro
         run: npm run build
         env:
-          SITE_URL:  ${{ vars.SITE_URL || 'https://sumonmal009.github.io' }}
-          BASE_PATH: ${{ vars.BASE_PATH || (endsWith(github.repository, format('/{0}.github.io', github.repository_owner)) && '' || format('/{0}', github.event.repository.name)) }}
+          # sumonmal009.github.io is a USER site — always served from root, no subpath
+          SITE_URL:  "https://sumonmal009.github.io"
+          BASE_PATH: ""
 
-      # Ensure .nojekyll is present so GitHub Pages never strips _astro/ assets
       - name: Ensure .nojekyll
         run: touch ./dist/.nojekyll
 
