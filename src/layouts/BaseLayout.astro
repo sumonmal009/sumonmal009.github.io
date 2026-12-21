@@ -160,30 +160,48 @@ const resolvedOg   = new URL(ogImage, Astro.site).href;
       }));
 
       // ── Homepage app search + category filter ─────────────────────────
-      // Used in FilterBar.astro via x-data="appFilter([...], '/')"
-      (window as any).Alpine.data('appFilter', (apps: any[], base: string) => ({
-        apps,
+      // Used in FilterBar.astro via x-data="appFilter(total)"
+      // Cards are static HTML; Alpine drives search/filter + updates count.
+      (window as any).Alpine.data('appFilter', (total: number) => ({
+        total,
         search:         '',
         activeCategory: 'all',
         activeStatus:   'all',
+        visibleCount:   total,
 
-        get filteredApps() {
-          const q = this.search.toLowerCase().trim();
-          return (this.apps as any[]).filter((app: any) => {
-            const matchSearch   = !q ||
-              app.title.toLowerCase().includes(q) ||
-              app.tagline.toLowerCase().includes(q) ||
-              app.category.toLowerCase().includes(q);
-            const matchCategory = this.activeCategory === 'all' ||
-              app.category === this.activeCategory;
-            const matchStatus   = this.activeStatus === 'all' ||
-              app.status === this.activeStatus;
-            return matchSearch && matchCategory && matchStatus;
-          });
+        init() {
+          this.$watch('search',         () => this._applyFilter());
+          this.$watch('activeCategory', () => this._applyFilter());
+          this.$watch('activeStatus',   () => this._applyFilter());
         },
 
-        appUrl(id: string) {
-          return (base + 'apps/' + id).replace(/\/\//g, '/');
+        _applyFilter() {
+          const q   = this.search.toLowerCase().trim();
+          const cat = this.activeCategory;
+          const st  = this.activeStatus;
+          let visible = 0;
+
+          document.querySelectorAll<HTMLElement>('.app-card').forEach(card => {
+            const title   = card.dataset.title   ?? '';
+            const tagline = card.dataset.tagline ?? '';
+            const cardCat = card.dataset.category ?? '';
+            const cardSt  = card.dataset.status  ?? '';
+
+            const matchSearch = !q ||
+              title.includes(q) || tagline.includes(q) ||
+              cardCat.toLowerCase().includes(q);
+            const matchCat    = cat === 'all' || cardCat === cat;
+            const matchStatus = st  === 'all' || cardSt  === st;
+            const show        = matchSearch && matchCat && matchStatus;
+
+            card.setAttribute('data-hidden', show ? 'false' : 'true');
+            if (show) visible++;
+          });
+
+          this.visibleCount = visible;
+
+          const noResults = document.getElementById('no-results');
+          if (noResults) noResults.classList.toggle('hidden', visible > 0);
         },
       }));
 
