@@ -32,3 +32,5 @@ pnpm-debug.log*
 *.swo
 node_modules
 dist
+*.png
+!public/**/*.png
