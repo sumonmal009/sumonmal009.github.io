@@ -1,58 +1,37 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="bg" cx="50%" cy="40%" r="60%">
-      <stop offset="0%"   stop-color="#1A2A6C"/>
-      <stop offset="100%" stop-color="#0A0E2A"/>
-    </radialGradient>
-    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%"   stop-color="#F5D080"/>
-      <stop offset="50%"  stop-color="#C9922A"/>
-      <stop offset="100%" stop-color="#A06A10"/>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%"   stop-color="#16246E"/>
+      <stop offset="100%" stop-color="#080C22"/>
     </linearGradient>
-    <linearGradient id="gold2" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%"   stop-color="#A06A10"/>
-      <stop offset="100%" stop-color="#F5D080"/>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%"   stop-color="#F7DC7A"/>
+      <stop offset="45%"  stop-color="#C9922A"/>
+      <stop offset="100%" stop-color="#9A6818"/>
     </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="1.2" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
 
-  <!-- Background -->
-  <rect width="64" height="64" rx="14" fill="url(#bg)"/>
+  <!-- Navy background -->
+  <rect width="64" height="64" rx="12" fill="url(#bg)"/>
 
-  <!-- Phoenix body — stylised for 64px -->
-  <!-- Left wing -->
-  <path d="M6 36 C8 28, 14 22, 20 24 C16 30, 15 34, 18 38 Z"
-        fill="url(#gold)" opacity="0.9"/>
-  <path d="M6 32 C10 24, 18 18, 24 20 C20 27, 18 32, 20 36 Z"
-        fill="url(#gold2)" opacity="0.85"/>
-  <path d="M8 28 C13 20, 22 15, 26 18 C22 25, 20 30, 22 34 Z"
-        fill="url(#gold)" opacity="0.7"/>
+  <!-- Subtle gold border -->
+  <rect x="1.5" y="1.5" width="61" height="61" rx="11"
+        fill="none" stroke="url(#gold)" stroke-width="1.5" opacity="0.45"/>
 
-  <!-- Right wing -->
-  <path d="M58 36 C56 28, 50 22, 44 24 C48 30, 49 34, 46 38 Z"
-        fill="url(#gold)" opacity="0.9"/>
-  <path d="M58 32 C54 24, 46 18, 40 20 C44 27, 46 32, 44 36 Z"
-        fill="url(#gold2)" opacity="0.85"/>
-  <path d="M56 28 C51 20, 42 15, 38 18 C42 25, 44 30, 42 34 Z"
-        fill="url(#gold)" opacity="0.7"/>
-
-  <!-- Phoenix body -->
-  <ellipse cx="32" cy="30" rx="8" ry="11" fill="url(#gold)"/>
-
-  <!-- Neck & head -->
-  <ellipse cx="32" cy="20" rx="5" ry="6" fill="url(#gold2)"/>
-  <ellipse cx="32" cy="14" rx="4" ry="4" fill="url(#gold)"/>
-
-  <!-- Beak -->
-  <path d="M32 11 L35 14 L32 15 Z" fill="#C9922A"/>
-
-  <!-- Tail feathers -->
-  <path d="M28 40 C24 46, 20 52, 16 56 C22 54, 28 50, 32 44 Z"
-        fill="url(#gold)" opacity="0.8"/>
-  <path d="M32 42 C30 50, 28 56, 26 60 C30 56, 34 52, 34 44 Z"
-        fill="url(#gold2)" opacity="0.9"/>
-  <path d="M36 40 C40 46, 44 52, 48 56 C42 54, 36 50, 32 44 Z"
-        fill="url(#gold)" opacity="0.8"/>
-
-  <!-- Shine on body -->
-  <ellipse cx="29" cy="26" rx="2" ry="3" fill="#F5D080" opacity="0.6"/>
+  <!-- "Pro+" golden text, vertically centred -->
+  <text
+    x="32" y="32"
+    font-family="'Arial Black', 'Arial Bold', Arial, sans-serif"
+    font-size="21"
+    font-weight="900"
+    fill="url(#gold)"
+    text-anchor="middle"
+    dominant-baseline="central"
+    letter-spacing="-0.5"
+    filter="url(#glow)"
+  >Pro+</text>
 </svg>
