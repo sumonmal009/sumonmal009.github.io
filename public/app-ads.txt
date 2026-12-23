@@ -1,17 +1,79 @@
-# app-ads.txt — Authorized Digital Sellers for In-App Advertising
-# Developer:  Pro+ Developers Lab | Trusted Apps | 100% Privacy
-# Hosted at:  https://sumonmal009.github.io/app-ads.txt
+# ============================================================
+#  app-ads.txt  —  Authorized Digital Sellers
+#  IAB Tech Lab Specification v1.1
+#  https://iabtechlab.com/ads-txt/
+# ============================================================
 #
-# IAB Tech Lab Specification: https://iabtechlab.com/ads-txt/
-# Google Play guidance:        https://support.google.com/admob/answer/9012903
+#  This file declares every ad technology partner (ATP) that is
+#  authorized to sell or resell advertising inventory in apps
+#  published by this developer account.
 #
-# Format:
-#   <Advertising System Domain>, <Publisher Account ID>, <Relationship>, <Certification Authority ID>
+#  Crawlers (Google AdMob, AppLovin, Unity Ads, etc.) fetch this
+#  file from the domain listed in the app's store listing and use
+#  it to verify authorized sellers, suppress spoofing, and
+#  determine billing eligibility.
 #
-#   DIRECT   — publisher has a direct contract with the advertising system
-#   RESELLER — publisher sells inventory via a third-party intermediary
+#  Hosting requirement (IAB Tech Lab §3.1):
+#    https://sumonmal009.github.io/app-ads.txt
 #
-# ── Google AdMob — DIRECT ─────────────────────────────────────────────────
-# Publisher Account ID: pub-1521120104592881
-# TAG Certified: https://publishers.google.com/api/pfc/app-ads.txt
+#  Developer:
+#    Pro+ Developers Lab | Trusted Apps | 100% Privacy
+#
+#  Google Play Developer Page:
+#    https://play.google.com/store/apps/developer?id=Pro%2B+Developers+Lab
+#
+# ------------------------------------------------------------
+#  RECORD FORMAT  (IAB Tech Lab §4)
+#
+#    <Ad System Domain>, <Publisher Account ID>, <Relationship>, [TAG-ID]
+#
+#    Fields:
+#      Ad System Domain     — Domain of the advertising system (e.g. google.com)
+#      Publisher Account ID — The publisher's account ID in that system
+#      Relationship         — DIRECT   : direct contract with the ad system
+#                             RESELLER : inventory sold via a third party
+#      TAG-ID (optional)    — Trustworthy Accountability Group certification ID
+#                             https://www.tagtoday.net/
+#
+# ------------------------------------------------------------
+#  VARIABLE DECLARATIONS  (IAB Tech Lab §5, introduced in v1.0.1 / v1.1)
+#
+#    CONTACT=     — Contact address for the owner of this file
+#    SUBDOMAIN=   — Delegate authority to a sub-domain's app-ads.txt
+#    OWNERDOMAIN= — Canonical domain of the app publisher (v1.1)
+#    MANAGERDOMAIN= — Domain of a managing entity acting on behalf of the owner (v1.1)
+#    INVENTORYDOMAIN= — Domain associated with the inventory (v1.0.3)
+#
+# ============================================================
+
+# ── Variable Declarations ────────────────────────────────────────────────────
+
+CONTACT=privacy@propluslab.dev
+OWNERDOMAIN=sumonmal009.github.io
+
+# ── Authorized Sellers ───────────────────────────────────────────────────────
+
+# Google AdMob — DIRECT
+# Account:    pub-1521120104592881
+# TAG-ID:     f08c47fec0942fa0  (Google LLC, certified by TAG)
+# Reference:  https://support.google.com/admob/answer/9012903
 google.com, pub-1521120104592881, DIRECT, f08c47fec0942fa0
+
+# ── Reserved for future networks ─────────────────────────────────────────────
+# Add one entry per line when integrating additional ad SDKs.
+# Examples:
+#
+# Meta Audience Network (Facebook)
+# facebookads.com, <PROPERTY_ID>, DIRECT
+#
+# AppLovin MAX
+# applovin.com, <ACCOUNT_ID>, DIRECT
+#
+# Unity Ads
+# unityads.unity3d.com, <GAME_ID>, DIRECT
+#
+# ironSource (LevelPlay)
+# ironsrc.com, <PUBLISHER_ID>, DIRECT
+#
+# Pangle (TikTok for Business)
+# bytedance.com, <PUBLISHER_ID>, DIRECT
