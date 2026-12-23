@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1F1A"/>
+      <stop offset="100%" stop-color="#0D2B22"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="360" height="640" fill="url(#bg)"/>
+
+  <!-- Status bar -->
+  <rect x="0" y="0" width="360" height="44" fill="rgba(0,0,0,0.3)"/>
+  <text x="20" y="28" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.7)">9:41</text>
+
+  <!-- App bar -->
+  <rect x="0" y="44" width="360" height="56" fill="rgba(13,43,34,0.95)"/>
+  <text x="180" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="600" fill="white">SMS to CSV Export</text>
+
+  <!-- Subtitle -->
+  <text x="180" y="122" text-anchor="middle" font-family="system-ui,sans-serif" font-size="13" fill="rgba(255,255,255,0.5)">Export your messages to CSV</text>
+
+  <!-- Export All SMS card -->
+  <rect x="20" y="140" width="320" height="90" rx="14" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.25)" stroke-width="1"/>
+  <rect x="36" y="158" width="44" height="44" rx="12" fill="rgba(45,212,191,0.15)"/>
+  <text x="58" y="186" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22">📋</text>
+  <text x="92" y="176" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="white">Export All SMS</text>
+  <text x="92" y="196" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Export every SMS message on your device</text>
+
+  <!-- Export New SMS card -->
+  <rect x="20" y="244" width="320" height="90" rx="14" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.25)" stroke-width="1"/>
+  <rect x="36" y="262" width="44" height="44" rx="12" fill="rgba(45,212,191,0.15)"/>
+  <text x="58" y="290" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22">🆕</text>
+  <text x="92" y="280" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="white">Export New SMS</text>
+  <text x="92" y="300" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Export SMS received after last export</text>
+
+  <!-- Export by Date Range card -->
+  <rect x="20" y="348" width="320" height="90" rx="14" fill="rgba(45,212,191,0.08)" stroke="rgba(45,212,191,0.25)" stroke-width="1"/>
+  <rect x="36" y="366" width="44" height="44" rx="12" fill="rgba(45,212,191,0.15)"/>
+  <text x="58" y="394" text-anchor="middle" font-family="system-ui,sans-serif" font-size="22">📅</text>
+  <text x="92" y="384" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="white">Export by Date Range</text>
+  <text x="92" y="404" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.5)">Select a custom date range to export</text>
+
+  <!-- Last export label -->
+  <text x="180" y="470" text-anchor="middle" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.3)">Last export: Never exported</text>
+
+  <!-- Privacy badge -->
+  <rect x="100" y="490" width="160" height="28" rx="14" fill="rgba(16,185,129,0.1)" stroke="rgba(16,185,129,0.3)" stroke-width="1"/>
+  <text x="180" y="509" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="#10B981">🔒  100% Local • No Internet</text>
+</svg>

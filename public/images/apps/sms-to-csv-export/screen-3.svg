@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 640">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0A1F1A"/>
+      <stop offset="100%" stop-color="#0D2B22"/>
+    </linearGradient>
+  </defs>
+  <rect width="360" height="640" fill="url(#bg)"/>
+  <rect x="0" y="0" width="360" height="44" fill="rgba(0,0,0,0.3)"/>
+  <text x="20" y="28" font-family="system-ui,sans-serif" font-size="12" fill="rgba(255,255,255,0.7)">9:41</text>
+  <rect x="0" y="44" width="360" height="56" fill="rgba(13,43,34,0.95)"/>
+  <text x="180" y="78" text-anchor="middle" font-family="system-ui,sans-serif" font-size="17" font-weight="600" fill="white">Export Complete!</text>
+
+  <!-- Success icon -->
+  <circle cx="180" cy="134" r="28" fill="rgba(16,185,129,0.15)" stroke="rgba(16,185,129,0.4)" stroke-width="2"/>
+  <text x="180" y="143" text-anchor="middle" font-family="system-ui,sans-serif" font-size="24">✓</text>
+
+  <!-- Category chips -->
+  <text x="20" y="186" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="rgba(255,255,255,0.4)" letter-spacing="1">CATEGORIES</text>
+  <rect x="20" y="196" width="78" height="26" rx="13" fill="rgba(239,68,68,0.15)" stroke="rgba(239,68,68,0.3)" stroke-width="1"/>
+  <text x="59" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#F87171">OTP  312</text>
+  <rect x="106" y="196" width="90" height="26" rx="13" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.3)" stroke-width="1"/>
+  <text x="151" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#93C5FD">Transaction  198</text>
+  <rect x="204" y="196" width="90" height="26" rx="13" fill="rgba(245,158,11,0.15)" stroke="rgba(245,158,11,0.3)" stroke-width="1"/>
+  <text x="249" y="214" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#FCD34D">Promo  445</text>
+  <rect x="20" y="230" width="72" height="26" rx="13" fill="rgba(16,185,129,0.15)" stroke="rgba(16,185,129,0.3)" stroke-width="1"/>
+  <text x="56" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#6EE7B7">Bank  167</text>
+  <rect x="100" y="230" width="80" height="26" rx="13" fill="rgba(139,92,246,0.15)" stroke="rgba(139,92,246,0.3)" stroke-width="1"/>
+  <text x="140" y="248" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11" fill="#C4B5FD">Personal  220</text>
+
+  <!-- CSV preview -->
+  <text x="20" y="284" font-family="system-ui,sans-serif" font-size="11" font-weight="600" fill="rgba(255,255,255,0.4)" letter-spacing="1">CSV PREVIEW (FIRST 3 ROWS)</text>
+  <rect x="20" y="294" width="320" height="120" rx="10" fill="rgba(0,0,0,0.3)" stroke="rgba(45,212,191,0.15)" stroke-width="1"/>
+  <!-- Header row -->
+  <rect x="20" y="294" width="320" height="26" rx="10" fill="rgba(45,212,191,0.1)"/>
+  <text x="30" y="312" font-family="monospace" font-size="9" fill="#2DD4BF">Date           Sender         Body              Type   Category</text>
+  <text x="30" y="330" font-family="monospace" font-size="9" fill="rgba(255,255,255,0.5)">2026-08-26...  HDFCBK         Your OTP is...    Inbox  OTP</text>
+  <text x="30" y="348" font-family="monospace" font-size="9" fill="rgba(255,255,255,0.4)">2026-08-25...  Mom            Coming home at...  Inbox  Personal</text>
+  <text x="30" y="366" font-family="monospace" font-size="9" fill="rgba(255,255,255,0.4)">2026-08-25...  AD-HDFC        A/c XX4521...      Inbox  Transaction</text>
+  <text x="30" y="400" font-family="system-ui,sans-serif" font-size="11" fill="rgba(255,255,255,0.3)">📁  Downloads/SMS Exports/Export SMS All_2026-08-26.csv</text>
+
+  <!-- Action buttons -->
+  <rect x="20" y="420" width="152" height="44" rx="12" fill="rgba(45,212,191,0.9)"/>
+  <text x="96" y="447" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="600" fill="#0A1F1A">Open File</text>
+  <rect x="188" y="420" width="152" height="44" rx="12" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
+  <text x="264" y="447" text-anchor="middle" font-family="system-ui,sans-serif" font-size="14" font-weight="500" fill="white">Share File</text>
+</svg>

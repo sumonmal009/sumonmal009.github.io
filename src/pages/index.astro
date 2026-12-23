@@ -7,8 +7,10 @@ import { asset, pageUrl } from '@utils/url';
 
 const apps = await getCollection('apps');
 
-// Sort: published first, then beta, then coming-soon; then alphabetical
+// Sort: featured first, then published > beta > coming-soon, then alphabetical
 const sorted = [...apps].sort((a, b) => {
+  if (a.data.featured && !b.data.featured) return -1;
+  if (!a.data.featured && b.data.featured) return 1;
   const order = { published: 0, beta: 1, 'coming-soon': 2 };
   const diff = order[a.data.status] - order[b.data.status];
   return diff !== 0 ? diff : a.data.title.localeCompare(b.data.title);

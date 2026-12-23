@@ -77,6 +77,9 @@ const appSchema = z.object({
 
   // ISO date, displayed in the privacy policy "Last Updated" header
   lastUpdated: z.string(),
+
+  // Optional: set true to pin this app to the top of the showcase grid
+  featured: z.boolean().default(false),
 });
 
 // ── Collection definition ────────────────────────────────────────────────────

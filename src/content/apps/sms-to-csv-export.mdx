@@ -1,0 +1,98 @@
+---
+title: "SMS to CSV Export & Backup"
+packageName: "com.beavers.smstocsvexport"
+tagline: "Export, classify, and back up your SMS messages to CSV — 100% on-device, no cloud, no tracking."
+category: "Utilities"
+status: "published"
+version: "1.4.0"
+minAndroid: "Android 7.0+"
+playStoreUrl: "https://play.google.com/store/apps/details?id=com.beavers.smstocsvexport"
+icon: "/images/apps/sms-to-csv-export/icon.webp"
+screenshots:
+  - src: "/images/apps/sms-to-csv-export/screen-1.svg"
+    caption: "Three export modes — All, New, and Date Range"
+  - src: "/images/apps/sms-to-csv-export/screen-2.svg"
+    caption: "Live progress ring with message count"
+  - src: "/images/apps/sms-to-csv-export/screen-3.svg"
+    caption: "Export complete — category breakdown + CSV preview"
+privacyTier: "Local-First"
+permissions:
+  - name: "android.permission.READ_SMS"
+    purpose: "Read SMS messages from the device ContentProvider to generate the CSV export. No messages are transmitted — all processing happens locally on your device."
+    isOptional: false
+  - name: "android.permission.READ_CONTACTS"
+    purpose: "Resolve raw phone numbers to your saved contact display names (e.g. '+15550199' → 'Mom') in the Sender column. The app works without this permission but will show raw numbers instead of names."
+    isOptional: true
+  - name: "android.permission.WRITE_EXTERNAL_STORAGE"
+    purpose: "Save the CSV file to the Downloads folder on Android 7–9 (API 24–28). Not required on Android 10+ — the app uses the MediaStore Downloads API instead."
+    isOptional: false
+  - name: "android.permission.READ_EXTERNAL_STORAGE"
+    purpose: "Browse local folders to choose an export save location on Android 7–12 (API 24–32). Not required on Android 13+ (API 33+)."
+    isOptional: false
+dataCollected:
+  - "No personal data is collected or transmitted by the app itself"
+  - "SMS content is processed entirely on-device and written only to local device storage"
+  - "Google AdMob (advertising SDK) may collect: Advertising ID, device information, IP address, and approximate location for ad personalisation — governed by Google's Privacy Policy"
+thirdPartySdks:
+  - "Google AdMob (play.services.ads) — displays banner, interstitial, and native ads; subject to Google's data handling policies"
+hasUserAccounts: false
+releaseNotes:
+  - version: "1.4.0"
+    date: "2026-08-26"
+    highlights:
+      - "SMS Classifier: 3-strategy local classification — Android OS category (API 34+), TRAI sender-ID prefix, and keyword/regex matching"
+      - "6-column CSV: Full Date, Sender/Contact Name, Message Body, Thread ID, Type, Category"
+      - "Contact Name Resolution: resolves phone numbers to display names from your address book"
+      - "Export Complete screen: category chip breakdown (OTP, Transaction, Promotional, Bank/Alert, Personal, Other) + CSV preview"
+      - "Date Range export: custom start/end date picker"
+      - "Share & Open File: share exported CSV to any app or open directly in a spreadsheet viewer"
+  - version: "1.3.0"
+    date: "2026-07-10"
+    highlights:
+      - "Export New SMS mode: only messages received since the last export run"
+      - "Persistent last-export timestamp via SharedPreferences"
+      - "Circular progress ring during export with real-time message counter"
+  - version: "1.0.0"
+    date: "2026-05-01"
+    highlights:
+      - "Initial release: Export All SMS to CSV"
+      - "Local folder browser for save location"
+      - "FileProvider sharing for CSV files"
+lastUpdated: "2026-08-26"
+featured: true
+---
+
+**SMS to CSV Export & Backup** turns your Android message inbox into a structured, portable CSV file — entirely on your device, with no internet connection required for the core export functionality.
+
+## Three Export Modes
+
+- **Export All SMS** — dumps every message on your device into a single CSV in one tap
+- **Export New SMS** — only messages received since your last export run, so you can keep an ongoing incremental backup
+- **Export by Date Range** — pick a custom start and end date to export a specific window of messages
+
+## Smart SMS Classifier
+
+Every exported message is automatically categorised using a three-layer local classifier — no ML model, no network call:
+
+1. **Android OS Category** (API 34+) — uses `Telephony.Sms.MESSAGE_CATEGORY` when available
+2. **TRAI Sender-ID Prefix** — parses India's TRAI alphanumeric sender ID format (`BO-` = OTP, `BT-` = Transaction, `BP-` = Promotional, `BK-` = Bank/Alert)
+3. **Keyword & Regex Matching** — scans the message body for OTP codes, transaction terms (`debited`, `UPI`, `NEFT`), promotional language (`% off`, `flash sale`), and bank sender IDs
+
+## CSV Format
+
+Each export produces a clean 6-column spreadsheet:
+
+| Column | Example |
+|--------|---------|
+| Full Date | `2026-08-26 14:21:05` |
+| Sender / Contact Name | `Mom`, `+15550199`, `HDFCBK` |
+| Message Body | `Your OTP is 4821. Do not share.` |
+| Thread ID | `42` |
+| Type | `Inbox` / `Sent` |
+| Category | `OTP` / `Transaction` / `Promotional` / `Bank/Alert` / `Personal` / `Other` |
+
+Files are saved to `Internal Storage › Downloads › SMS Exports` with timestamped filenames like `Export SMS All_2026-08-26 14:30.csv`.
+
+## Privacy by Design
+
+The app's core export engine has **no INTERNET permission in its manifest**. SMS content never leaves your device — it is read from the Android ContentProvider, processed in memory, and written to local storage. No analytics, no crash reporting, no telemetry. Google AdMob is integrated for advertising; see the [Privacy Policy](/apps/sms-to-csv-export/privacy) for full disclosure of AdMob's data handling.
