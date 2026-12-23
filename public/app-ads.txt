@@ -1,15 +1,17 @@
-# app-ads.txt — Pro+ Developers Lab | Trusted Apps | 100% Privacy
-# https://support.google.com/admob/answer/9012903
+# app-ads.txt — Authorized Digital Sellers for In-App Advertising
+# Developer:  Pro+ Developers Lab | Trusted Apps | 100% Privacy
+# Hosted at:  https://sumonmal009.github.io/app-ads.txt
 #
-# Format: <ad-network-domain>, <publisher-id>, <relationship-type>, [<certification-authority-id>]
-# Relationship types: DIRECT | RESELLER
+# IAB Tech Lab Specification: https://iabtechlab.com/ads-txt/
+# Google Play guidance:        https://support.google.com/admob/answer/9012903
 #
-# ── Google AdMob / AdSense (replace with your actual Publisher ID) ─────────
-# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0
+# Format:
+#   <Advertising System Domain>, <Publisher Account ID>, <Relationship>, <Certification Authority ID>
 #
-# ── Example: Unity Ads ────────────────────────────────────────────────────
-# unityads.unity3d.com, XXXXXXX, DIRECT
+#   DIRECT   — publisher has a direct contract with the advertising system
+#   RESELLER — publisher sells inventory via a third-party intermediary
 #
-# This file is intentionally sparse — add entries here only when you
-# integrate an advertising SDK into one of your applications.
-# Keeping it present (even empty) satisfies AdMob's root-domain verification.
+# ── Google AdMob — DIRECT ─────────────────────────────────────────────────
+# Publisher Account ID: pub-1521120104592881
+# TAG Certified: https://publishers.google.com/api/pfc/app-ads.txt
+google.com, pub-1521120104592881, DIRECT, f08c47fec0942fa0
